@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-label="Le parcours d'un film en sept étapes : Radarr trouve une release, la dépose, DebridStation l'envoie à AllDebrid, qui la télécharge, les liens sont publiés dans le flux RSS, Download Station les rapatrie, Radarr importe le film">
+  <!--COMMUN-->
+  <style>
+    .badge { font-size: 17px; font-weight: 800; fill: #0b1222; }
+    .etape { font-size: 18px; font-weight: 800; fill: #f8fafc; }
+    .l { font-size: 14px; fill: #a5b4c8; }
+    .ml { font-family: Consolas, "Cascadia Mono", Menlo, monospace; font-size: 13.5px; fill: #7dd3fc; }
+  </style>
+
+  <rect width="1200" height="720" fill="url(#fond)"/>
+  <rect width="1200" height="720" fill="url(#points)"/>
+
+  <text x="40" y="56" class="titre">Le parcours d'un téléchargement, de la recherche à la médiathèque</text>
+  <text x="40" y="82" class="soustitre">Radarr pour les films, Sonarr pour les séries, Chaptarr pour les livres : le même chemin pour les trois. Vous ne faites que l'étape 1.</text>
+
+  <!-- Étape 1 -->
+  <g>
+    <rect x="40" y="120" width="340" height="180" rx="18" class="carte" filter="url(#ombre)"/>
+    <rect x="40" y="120" width="340" height="180" rx="18" class="accent bleu"/>
+    <circle cx="72" cy="154" r="17" fill="#60a5fa"/><text x="72" y="160" class="badge" text-anchor="middle">1</text>
+    <text x="100" y="161" class="etape">L'*arr cherche</text>
+    <tuile nom="radarr" x="234" y="138" taille="42"/>
+    <tuile nom="sonarr" x="281" y="138" taille="42"/>
+    <tuile nom="chaptarr" x="328" y="138" taille="42"/>
+    <text x="64" y="218" class="l">Radarr, Sonarr ou Chaptarr interroge</text>
+    <text x="64" y="240" class="l">les indexeurs par Prowlarr, et choisit</text>
+    <text x="64" y="262" class="l">la meilleure version selon vos profils.</text>
+  </g>
+
+  <!-- Étape 2 -->
+  <g>
+    <rect x="430" y="120" width="340" height="180" rx="18" class="carte" filter="url(#ombre)"/>
+    <rect x="430" y="120" width="340" height="180" rx="18" class="accent bleu"/>
+    <circle cx="462" cy="154" r="17" fill="#60a5fa"/><text x="462" y="160" class="badge" text-anchor="middle">2</text>
+    <text x="490" y="161" class="etape">Il dépose le fichier</text>
+    <tuile nom="#i-dossier" x="702" y="134" taille="52"/>
+    <text x="454" y="218" class="l">Client « Torrent Blackhole » : le .torrent</text>
+    <text x="454" y="240" class="l">(ou le .magnet) atterrit dans</text>
+    <text x="454" y="264" class="ml">DebridStation/Torrents</text>
+  </g>
+
+  <!-- Étape 3 -->
+  <g>
+    <rect x="820" y="120" width="340" height="180" rx="18" class="carte" filter="url(#ombre)"/>
+    <rect x="820" y="120" width="340" height="180" rx="18" class="accent vert"/>
+    <circle cx="852" cy="154" r="17" fill="#34d399"/><text x="852" y="160" class="badge" text-anchor="middle">3</text>
+    <text x="880" y="161" class="etape">DebridStation</text>
+    <tuile nom="#i-debridstation" x="1092" y="134" taille="52"/>
+    <text x="844" y="218" class="l">Au passage suivant (5 min au plus),</text>
+    <text x="844" y="240" class="l">il le retire du dossier et l'envoie</text>
+    <text x="844" y="262" class="l">à AllDebrid par son API.</text>
+  </g>
+
+  <!-- Étape 4 -->
+  <g>
+    <rect x="820" y="370" width="340" height="180" rx="18" class="carte" filter="url(#ombre)"/>
+    <rect x="820" y="370" width="340" height="180" rx="18" class="accent orange"/>
+    <circle cx="852" cy="404" r="17" fill="#fb923c"/><text x="852" y="410" class="badge" text-anchor="middle">4</text>
+    <text x="880" y="411" class="etape">AllDebrid télécharge</text>
+    <tuile nom="#i-alldebrid" x="1092" y="384" taille="52"/>
+    <text x="844" y="468" class="l">Sur ses serveurs, en quelques secondes</text>
+    <text x="844" y="490" class="l">s'il est déjà en cache. Rien ne passe</text>
+    <text x="844" y="512" class="l">par votre connexion.</text>
+  </g>
+
+  <!-- Étape 5 -->
+  <g>
+    <rect x="430" y="370" width="340" height="180" rx="18" class="carte" filter="url(#ombre)"/>
+    <rect x="430" y="370" width="340" height="180" rx="18" class="accent vert"/>
+    <circle cx="462" cy="404" r="17" fill="#34d399"/><text x="462" y="410" class="badge" text-anchor="middle">5</text>
+    <text x="490" y="411" class="etape">Les liens sont publiés</text>
+    <tuile nom="#i-rss" x="702" y="384" taille="52"/>
+    <text x="454" y="468" class="l">DebridStation ajoute les liens directs</text>
+    <text x="454" y="490" class="l">à son flux RSS, pour 2 jours :</text>
+    <text x="454" y="514" class="ml">http://vm:1455/rss</text>
+  </g>
+
+  <!-- Étape 6 -->
+  <g>
+    <rect x="40" y="370" width="340" height="180" rx="18" class="carte" filter="url(#ombre)"/>
+    <rect x="40" y="370" width="340" height="180" rx="18" class="accent orange"/>
+    <circle cx="72" cy="404" r="17" fill="#fb923c"/><text x="72" y="410" class="badge" text-anchor="middle">6</text>
+    <text x="100" y="411" class="etape">Download Station</text>
+    <tuile nom="synology-download-station" x="312" y="384" taille="52"/>
+    <text x="64" y="468" class="l">Il lit le flux et rapatrie les fichiers</text>
+    <text x="64" y="490" class="l">en direct sur le NAS, dans</text>
+    <text x="64" y="514" class="ml">DebridStation/Downloaded</text>
+  </g>
+
+  <!-- Étape 7 -->
+  <g>
+    <rect x="40" y="610" width="1120" height="80" rx="18" class="carte" filter="url(#ombre)"/>
+    <rect x="40" y="610" width="1120" height="80" rx="18" class="accent" style="stroke:#c084fc;stroke-opacity:.8"/>
+    <circle cx="72" cy="650" r="17" fill="#c084fc"/><text x="72" y="656" class="badge" text-anchor="middle">7</text>
+    <text x="100" y="657" class="etape">L'*arr importe</text>
+    <text x="250" y="656" class="l">Il renomme le fichier et le range dans son dossier de <tspan class="ml">Multimedia</tspan>. Plex affiche les films et les séries.</text>
+    <tuile nom="radarr" x="958" y="630" taille="40"/>
+    <tuile nom="sonarr" x="1004" y="630" taille="40"/>
+    <tuile nom="chaptarr" x="1050" y="630" taille="40"/>
+    <tuile nom="plex" x="1104" y="630" taille="40"/>
+  </g>
+
+  <!-- Flux -->
+  <path d="M380,210 H426" class="rail bleu" marker-end="url(#fl-bleu)"/><path d="M380,210 H426" class="flux bleu"/>
+  <path d="M770,210 H816" class="rail vert" marker-end="url(#fl-vert)"/><path d="M770,210 H816" class="flux vert"/>
+  <path d="M990,300 V366" class="rail orange" marker-end="url(#fl-orange)"/><path d="M990,300 V366" class="flux orange"/>
+  <path d="M820,460 H774" class="rail vert" marker-end="url(#fl-vert)"/><path d="M820,460 H774" class="flux vert"/>
+  <path d="M430,460 H384" class="rail orange" marker-end="url(#fl-orange)"/><path d="M430,460 H384" class="flux orange"/>
+  <path d="M210,550 V606" class="rail violet" marker-end="url(#fl-violet)"/><path d="M210,550 V606" class="flux violet"/>
+
+  <text x="976" y="338" class="et orange" text-anchor="end">de quelques secondes à quelques heures</text>
+  <text x="224" y="584" class="et violet">dès que le fichier est arrivé</text>
+</svg>

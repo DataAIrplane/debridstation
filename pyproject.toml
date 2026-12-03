@@ -1,0 +1,9 @@
+[project]
+name = "debridstation"
+version = "1.0.0"
+description = "Les *arr déposent un .torrent, AllDebrid le télécharge, Download Station récupère les liens directs"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

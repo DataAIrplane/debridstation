@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" role="img" aria-label="Les états d'un torrent dans DebridStation : reçu, sur AllDebrid, dans le flux RSS, terminé, avec les cas de refus, d'erreur et d'abandon">
+  <!--COMMUN-->
+  <defs>
+    <linearGradient id="g-rouge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fca5a5"/><stop offset="1" stop-color="#dc2626"/></linearGradient>
+    <symbol id="i-termine" viewBox="0 0 44 44">
+      <rect width="44" height="44" rx="11" fill="url(#g-gris)"/>
+      <path d="M13 22.5l6 6 12-13" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-refus" viewBox="0 0 44 44">
+      <rect width="44" height="44" rx="11" fill="url(#g-rouge)"/>
+      <path d="M15 15l14 14M29 15 15 29" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-erreur" viewBox="0 0 44 44">
+      <rect width="44" height="44" rx="11" fill="url(#g-rouge)"/>
+      <path d="M22 12.5v12" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="22" cy="31" r="2.3" fill="#fff"/>
+    </symbol>
+    <symbol id="i-abandon" viewBox="0 0 44 44">
+      <rect width="44" height="44" rx="11" fill="url(#g-rouge)"/>
+      <path d="M30 27a9 9 0 1 1-1.5-10.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <path d="M29.5 11v6.5H23" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+  <style>
+    .lb { font-size: 13.5px; font-weight: 700; paint-order: stroke; stroke: #0b1222; stroke-width: 6px; stroke-linejoin: round; fill: #e2e8f0; }
+    .lp { font-size: 12.5px; fill: #94a3b8; paint-order: stroke; stroke: #0b1222; stroke-width: 6px; stroke-linejoin: round; }
+    .mono { font-family: Consolas, "Cascadia Mono", Menlo, monospace; font-size: 12.5px; fill: #7dd3fc; }
+  </style>
+
+  <rect width="1200" height="580" fill="url(#fond)"/>
+  <rect width="1200" height="580" fill="url(#points)"/>
+
+  <text x="40" y="56" class="titre">Les états d'un torrent</text>
+  <text x="40" y="82" class="soustitre">Ce qu'affiche la page d'état de DebridStation, et ce qui fait passer d'un état à l'autre.</text>
+
+  <!-- Le parcours normal -->
+  <carte x="40" y="150" w="220" h="68" icone="#i-dossier" titre="Reçu" sous="déposé par un *arr" classe="bleu"/>
+  <carte x="360" y="150" w="220" h="68" icone="#i-alldebrid" titre="Sur AllDebrid" sous="en téléchargement" classe="orange"/>
+  <carte x="680" y="150" w="230" h="68" icone="#i-rss" titre="Dans le flux RSS" sous="liens publiés" classe="vert"/>
+  <carte x="1000" y="150" w="164" h="68" icone="#i-termine" titre="Terminé" sous="historique"/>
+
+  <path d="M260,184 H356" class="rail bleu" marker-end="url(#fl-bleu)"/><path d="M260,184 H356" class="flux bleu"/>
+  <text x="308" y="172" class="lb" text-anchor="middle">envoyé</text>
+  <text x="308" y="206" class="lp" text-anchor="middle">à AllDebrid</text>
+
+  <path d="M580,184 H676" class="rail orange" marker-end="url(#fl-orange)"/><path d="M580,184 H676" class="flux orange"/>
+  <text x="628" y="172" class="lb" text-anchor="middle">prêt</text>
+  <text x="628" y="206" class="lp" text-anchor="middle">liens publiés</text>
+
+  <path d="M910,184 H996" class="rail vert" marker-end="url(#fl-vert)"/><path d="M910,184 H996" class="flux vert lent"/>
+  <text x="953" y="172" class="lb" text-anchor="middle">2 jours après</text>
+  <text x="953" y="206" class="lp" text-anchor="middle">retiré d'AllDebrid</text>
+  <text x="953" y="246" class="mono" text-anchor="middle">CONSERVER_JOURS</text>
+
+  <!-- Refus -->
+  <carte x="40" y="380" w="220" h="68" icone="#i-refus" titre="Refusé" sous="fichier invalide" classe="rouge"/>
+  <path d="M150,218 V376" class="rail rouge" marker-end="url(#fl-rouge)"/><path d="M150,218 V376" class="flux rouge lent"/>
+  <text x="162" y="292" class="lb">AllDebrid refuse</text>
+  <text x="162" y="312" class="lp">jamais renvoyé</text>
+
+  <!-- Erreur et relance -->
+  <carte x="360" y="380" w="220" h="68" icone="#i-erreur" titre="En erreur" sous="aucune source…" classe="rouge"/>
+  <path d="M440,218 V376" class="rail rouge" marker-end="url(#fl-rouge)"/><path d="M440,218 V376" class="flux rouge lent"/>
+  <text x="430" y="292" class="lb" text-anchor="end">erreur AllDebrid</text>
+  <path d="M500,380 V222" class="rail bleu" marker-end="url(#fl-bleu)"/><path d="M500,380 V222" class="flux bleu lent"/>
+  <text x="512" y="292" class="lb">relancé</text>
+  <text x="512" y="312" class="lp">à chaque passage</text>
+
+  <!-- Abandon -->
+  <carte x="680" y="380" w="230" h="68" icone="#i-abandon" titre="Abandonné" sous="l'*arr est prévenu" classe="rouge"/>
+  <path d="M580,414 H676" class="rail rouge" marker-end="url(#fl-rouge)"/><path d="M580,414 H676" class="flux rouge lent"/>
+  <text x="628" y="402" class="lb" text-anchor="middle">1 jour après</text>
+  <text x="628" y="436" class="lp" text-anchor="middle">la 1re erreur</text>
+  <text x="628" y="476" class="mono" text-anchor="middle">ABANDON_JOURS</text>
+
+  <rect x="940" y="352" width="224" height="152" rx="14" class="carte" filter="url(#ombre)"/>
+  <text x="958" y="390" class="lb">Supprimé d'AllDebrid.</text>
+  <text x="958" y="412" class="lp">Radarr, Sonarr ou Chaptarr</text>
+  <text x="958" y="430" class="lp">le marque en échec et cherche</text>
+  <text x="958" y="448" class="lp">une autre version tout seul.</text>
+  <path d="M910,414 H936" class="rail rouge"/>
+  <tuile nom="radarr" x="958" y="462" taille="30"/>
+  <tuile nom="sonarr" x="996" y="462" taille="30"/>
+  <tuile nom="chaptarr" x="1034" y="462" taille="30"/>
+
+  <!-- Historique -->
+  <text x="40" y="548" class="lp">Terminé, Refusé et Abandonné restent affichés 7 jours (<tspan class="mono">HISTORIQUE_JOURS</tspan>), puis sont effacés de la base. Le bouton « Supprimer » retire un torrent à tout moment.</text>
+</svg>

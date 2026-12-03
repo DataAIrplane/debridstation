@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Architecture : un NAS Synology héberge Download Station, Plex et une VM Ubuntu où tournent Prowlarr, Radarr, Sonarr, Chaptarr et DebridStation, reliés aux indexeurs et à AllDebrid">
+  <!--COMMUN-->
+
+  <rect width="1200" height="800" fill="url(#fond)"/>
+  <rect width="1200" height="800" fill="url(#points)"/>
+
+  <text x="40" y="56" class="titre">Un NAS, une VM, zéro client BitTorrent</text>
+  <text x="40" y="82" class="soustitre">Les *arr cherchent, AllDebrid télécharge, Download Station rapatrie les fichiers sur le NAS.</text>
+
+  <!-- Internet -->
+  <rect x="30" y="104" width="1140" height="112" rx="18" class="zone pointilles"/>
+  <text x="54" y="132" class="zt">INTERNET</text>
+  <carte x="470" y="122" w="236" h="76" icone="#i-recherche" titre="Indexeurs" sous="où chercher les torrents" classe="bleu"/>
+  <carte x="760" y="122" w="252" h="76" icone="#i-alldebrid" titre="AllDebrid" sous="télécharge sur ses serveurs" classe="orange"/>
+  <carte x="1032" y="122" w="124" h="76" icone="#i-box" titre="Box"/>
+
+  <!-- NAS -->
+  <rect x="30" y="252" width="1140" height="520" rx="22" class="zone"/>
+  <tuile nom="synology-dsm" x="50" y="266" taille="34"/>
+  <text x="96" y="289" class="zt">NAS SYNOLOGY · DSM 7</text>
+
+  <text x="52" y="336" class="zt">APPLICATIONS DSM</text>
+  <carte x="50" y="348" w="392" h="74" icone="synology-download-station" titre="Download Station" sous="lit le flux RSS, télécharge les liens" classe="orange"/>
+  <carte x="50" y="434" w="392" h="62" icone="plex" titre="Plex Media Server" sous="facultatif · affiche films et séries"/>
+  <carte x="50" y="508" w="392" h="62" icone="synology-vmm" titre="Virtual Machine Manager" sous="héberge la VM Ubuntu"/>
+
+  <text x="52" y="604" class="zt">DOSSIERS PARTAGÉS</text>
+  <carte x="50" y="616" w="392" h="62" icone="#i-dossier" titre="Multimedia" sous="Films · Series · Animes · Audiobook · Ebook"/>
+  <carte x="50" y="690" w="392" h="62" icone="#i-dossier" titre="DebridStation" sous="Torrents · Downloaded"/>
+
+  <!-- VM -->
+  <rect x="470" y="304" width="682" height="452" rx="18" class="zone vm"/>
+  <text x="1132" y="335" class="zt" text-anchor="end">VM UBUNTU SERVER 26.04</text>
+  <tuile nom="ubuntu-linux" x="872" y="314" taille="30"/>
+
+  <text x="492" y="376" class="zt">SERVICES SYSTEMD</text>
+  <carte x="490" y="388" w="206" h="74" icone="prowlarr" titre="Prowlarr" port=":9696" sous="indexeurs"/>
+  <carte x="710" y="388" w="206" h="74" icone="radarr" titre="Radarr" port=":7878" sous="films"/>
+  <carte x="930" y="388" w="202" h="74" icone="sonarr" titre="Sonarr" port=":8989" sous="séries"/>
+
+  <rect x="490" y="482" width="642" height="128" rx="14" class="zone docker"/>
+  <tuile nom="docker" x="504" y="491" taille="24"/>
+  <text x="538" y="509" class="zt">DOCKER</text>
+  <carte x="502" y="522" w="200" h="74" icone="chaptarr" titre="Chaptarr" port=":8789" sous="livres"/>
+  <carte x="716" y="522" w="200" h="74" icone="#i-debridstation" titre="DebridStation" port=":1455" sous="état, flux RSS" classe="vert"/>
+  <carte x="930" y="522" w="190" h="74" icone="sqlite" titre="sqlite-web" port=":1456" sous="la base"/>
+
+  <carte x="490" y="628" w="642" h="64" icone="#i-dossier" titre="Montages NFS" sous="/mnt/nas/Multimedia  ·  /mnt/nas/DebridStation : les dossiers du NAS, vus par la VM"/>
+  <text x="492" y="728" class="s">Radarr, Sonarr et Chaptarr déposent les .torrent dans DebridStation/Torrents,</text>
+  <text x="492" y="746" class="s">puis importent dans Multimedia ce que Download Station a rapatrié dans DebridStation/Downloaded.</text>
+
+  <!-- Box internet vers le NAS -->
+  <path d="M1094,198 V252" class="rail gris"/>
+
+  <!-- AllDebrid vers Download Station : les liens directs -->
+  <path d="M820,198 V232 H246 V348" class="rail orange" marker-end="url(#fl-orange)"/>
+  <path d="M820,198 V232 H246 V348" class="flux orange"/>
+  <text x="380" y="226" class="et orange">liens directs</text>
+
+  <!-- Prowlarr vers les indexeurs : la recherche (passe par-dessus) -->
+  <path d="M593,242 V222" fill="none" stroke="#0f1830" stroke-width="10"/>
+  <path d="M593,388 V202" class="rail bleu" marker-end="url(#fl-bleu)"/>
+  <path d="M593,388 V202" class="flux bleu lent"/>
+  <text x="603" y="280" class="et bleu">recherche</text>
+
+  <!-- DebridStation vers AllDebrid : l'API -->
+  <path d="M916,559 H923 V202" class="rail vert" marker-end="url(#fl-vert)"/>
+  <path d="M916,559 H923 V202" class="flux vert"/>
+  <text x="933" y="280" class="et vert">envoie les torrents</text>
+
+  <!-- DebridStation vers Download Station : le flux RSS -->
+  <path d="M816,596 V615 H456 V385 H446" class="rail vert" marker-end="url(#fl-vert)"/>
+  <path d="M816,596 V615 H456 V385 H446" class="flux vert"/>
+  <text x="620" y="619" class="et vert">flux RSS</text>
+
+  <!-- NFS -->
+  <path d="M488,684 H466 M466,647 V721 M466,647 H446 M466,721 H446" class="rail jaune"/>
+  <path d="M488,684 H466 M466,647 V721 M466,647 H446 M466,721 H446" class="flux jaune lent"/>
+  <text x="476" y="702" class="et jaune">NFS</text>
+</svg>

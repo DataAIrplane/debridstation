@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 890" width="1200" height="890" role="img" aria-label="La page d'état de DebridStation : les compteurs par état, l'adresse du flux RSS, la liste des torrents et le détail du dernier passage">
+  <!--COMMUN-->
+  <style>
+    .p { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #e6edf3; }
+    .doux { fill: #8d96a0; }
+    .h1 { font-size: 24px; font-weight: 700; }
+    .h2 { font-size: 16px; font-weight: 700; }
+    .num { font-size: 26px; font-weight: 700; }
+    .lib { font-size: 13px; fill: #8d96a0; }
+    .th { font-size: 12px; font-weight: 600; fill: #8d96a0; letter-spacing: .03em; }
+    .td { font-size: 14px; }
+    .fini { fill: #6e7681; }
+    .mono { font-family: Consolas, Menlo, monospace; font-size: 13px; fill: #e6edf3; }
+    .bt { font-size: 15px; font-weight: 600; fill: #ffffff; }
+    .sup { font-size: 12px; fill: #8d96a0; }
+    .badge { font-size: 12px; font-weight: 600; }
+  </style>
+
+  <rect width="1200" height="890" fill="url(#fond)"/>
+  <rect width="1200" height="890" fill="url(#points)"/>
+
+  <!-- Fenêtre du navigateur -->
+  <g filter="url(#ombre)"><rect x="40" y="24" width="1120" height="842" rx="12" fill="#0d1117" stroke="#94a3b8" stroke-opacity=".35"/></g>
+  <path d="M40,36 a12 12 0 0 1 12-12 h1096 a12 12 0 0 1 12 12 v28 h-1120z" fill="#1c2128"/>
+  <circle cx="64" cy="44" r="6" fill="#f87171"/><circle cx="84" cy="44" r="6" fill="#facc15"/><circle cx="104" cy="44" r="6" fill="#34d399"/>
+  <rect x="300" y="32" width="600" height="24" rx="12" fill="#0d1117"/>
+  <text x="600" y="49" class="p doux" text-anchor="middle" style="font-size:13px">192.168.1.20:1455</text>
+
+  <!-- En-tête -->
+  <text x="72" y="112" class="p h1">DebridStation<tspan class="doux" style="font-size:13px;font-weight:400" dx="8">1.0.0</tspan></text>
+  <text x="72" y="138" class="p doux" style="font-size:15px">Dernier passage le 21/11 20:35 : 1 avancé(s) · 0 en échec · 0 en attente · prochain à 20:40</text>
+  <rect x="966" y="92" width="162" height="42" rx="8" fill="#4493f8"/>
+  <text x="1047" y="118" class="p bt" text-anchor="middle">Lancer un passage</text>
+
+  <!-- Compteurs -->
+  <g>
+    <rect x="72" y="160" width="140" height="66" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="88" y="192" class="p num" style="fill:#4493f8">0</text><text x="88" y="214" class="p lib">Reçu</text>
+    <rect x="224" y="160" width="140" height="66" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="240" y="192" class="p num" style="fill:#4493f8">1</text><text x="240" y="214" class="p lib">Sur AllDebrid</text>
+    <rect x="376" y="160" width="140" height="66" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="392" y="192" class="p num" style="fill:#3fb950">2</text><text x="392" y="214" class="p lib">Dans le flux RSS</text>
+    <rect x="528" y="160" width="140" height="66" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="544" y="192" class="p num" style="fill:#f85149">0</text><text x="544" y="214" class="p lib">En erreur</text>
+    <rect x="680" y="160" width="140" height="66" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="696" y="192" class="p num" style="fill:#f85149">0</text><text x="696" y="214" class="p lib">Refusé</text>
+    <rect x="832" y="160" width="140" height="66" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="848" y="192" class="p num" style="fill:#f85149">0</text><text x="848" y="214" class="p lib">Abandonné</text>
+    <rect x="984" y="160" width="144" height="66" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="1000" y="192" class="p num" style="fill:#6e7681">3</text><text x="1000" y="214" class="p lib">Terminé</text>
+  </g>
+
+  <!-- Flux RSS -->
+  <text x="72" y="262" class="p doux" style="font-size:14px">Flux RSS pour Download Station :</text>
+  <rect x="290" y="245" width="222" height="24" rx="6" fill="#161b22" stroke="#30363d"/>
+  <text x="298" y="262" class="mono">http://192.168.1.20:1455/rss</text>
+
+  <!-- Torrents -->
+  <text x="72" y="312" class="p h2">Torrents</text>
+  <rect x="72" y="326" width="1056" height="314" rx="10" fill="#161b22" stroke="#30363d"/>
+  <g class="p th">
+    <text x="88" y="354">TORRENT</text><text x="480" y="354">ÉTAT</text><text x="610" y="354">ALLDEBRID</text>
+    <text x="712" y="354">LIENS</text><text x="772" y="354">REÇU</text><text x="872" y="354">PUBLIÉ</text><text x="972" y="354">MESSAGE</text>
+  </g>
+  <g stroke="#30363d">
+    <path d="M72,370 H1128"/><path d="M72,415 H1128"/><path d="M72,460 H1128"/><path d="M72,505 H1128"/><path d="M72,550 H1128"/><path d="M72,595 H1128"/>
+  </g>
+
+  <!-- 1 : sur AllDebrid -->
+  <text x="88" y="398" class="p td">debian-13.2.0-amd64-netinst</text>
+  <rect x="480" y="383" width="98" height="22" rx="11" fill="none" stroke="#4493f8"/><text x="529" y="398.5" class="p badge" style="fill:#4493f8" text-anchor="middle">Sur AllDebrid</text>
+  <text x="610" y="398" class="p td">Downloading</text>
+  <text x="772" y="398" class="p td">21/11 20:24</text>
+  <rect x="1046" y="383" width="70" height="24" rx="6" fill="none" stroke="#30363d"/><text x="1081" y="399" class="p sup" text-anchor="middle">Supprimer</text>
+
+  <!-- 2 : dans le flux RSS -->
+  <text x="88" y="443" class="p td">ubuntu-24.04.3-desktop-amd64</text>
+  <rect x="480" y="428" width="116" height="22" rx="11" fill="none" stroke="#3fb950"/><text x="538" y="443.5" class="p badge" style="fill:#3fb950" text-anchor="middle">Dans le flux RSS</text>
+  <text x="610" y="443" class="p td">Ready</text><text x="712" y="443" class="p td">1</text>
+  <text x="772" y="443" class="p td">21/11 20:28</text><text x="872" y="443" class="p td">21/11 20:35</text>
+  <rect x="1046" y="428" width="70" height="24" rx="6" fill="none" stroke="#30363d"/><text x="1081" y="444" class="p sup" text-anchor="middle">Supprimer</text>
+
+  <!-- 3 : dans le flux RSS -->
+  <text x="88" y="488" class="p td">Big.Buck.Bunny.2008.1080p</text>
+  <rect x="480" y="473" width="116" height="22" rx="11" fill="none" stroke="#3fb950"/><text x="538" y="488.5" class="p badge" style="fill:#3fb950" text-anchor="middle">Dans le flux RSS</text>
+  <text x="610" y="488" class="p td">Ready</text><text x="712" y="488" class="p td">1</text>
+  <text x="772" y="488" class="p td">21/11 19:05</text><text x="872" y="488" class="p td">21/11 19:05</text>
+  <rect x="1046" y="473" width="70" height="24" rx="6" fill="none" stroke="#30363d"/><text x="1081" y="489" class="p sup" text-anchor="middle">Supprimer</text>
+
+  <!-- 4 à 6 : terminés -->
+  <text x="88" y="533" class="p td fini">fedora-workstation-43-x86_64</text>
+  <rect x="480" y="518" width="66" height="22" rx="11" fill="none" stroke="#6e7681"/><text x="513" y="533.5" class="p badge fini" text-anchor="middle">Terminé</text>
+  <text x="610" y="533" class="p td fini">Ready</text><text x="712" y="533" class="p td fini">1</text>
+  <text x="772" y="533" class="p td fini">19/11 21:12</text><text x="872" y="533" class="p td fini">19/11 21:13</text>
+  <rect x="1046" y="518" width="70" height="24" rx="6" fill="none" stroke="#30363d"/><text x="1081" y="534" class="p sup" text-anchor="middle">Supprimer</text>
+
+  <text x="88" y="578" class="p td fini">Sintel.2010.1080p</text>
+  <rect x="480" y="563" width="66" height="22" rx="11" fill="none" stroke="#6e7681"/><text x="513" y="578.5" class="p badge fini" text-anchor="middle">Terminé</text>
+  <text x="610" y="578" class="p td fini">Ready</text><text x="712" y="578" class="p td fini">1</text>
+  <text x="772" y="578" class="p td fini">18/11 20:41</text><text x="872" y="578" class="p td fini">18/11 20:41</text>
+  <rect x="1046" y="563" width="70" height="24" rx="6" fill="none" stroke="#30363d"/><text x="1081" y="579" class="p sup" text-anchor="middle">Supprimer</text>
+
+  <text x="88" y="623" class="p td fini">archlinux-2026.11.01-x86_64</text>
+  <rect x="480" y="608" width="66" height="22" rx="11" fill="none" stroke="#6e7681"/><text x="513" y="623.5" class="p badge fini" text-anchor="middle">Terminé</text>
+  <text x="610" y="623" class="p td fini">Ready</text><text x="712" y="623" class="p td fini">1</text>
+  <text x="772" y="623" class="p td fini">17/11 22:03</text><text x="872" y="623" class="p td fini">17/11 22:04</text>
+  <rect x="1046" y="608" width="70" height="24" rx="6" fill="none" stroke="#30363d"/><text x="1081" y="624" class="p sup" text-anchor="middle">Supprimer</text>
+
+  <!-- Dernier passage -->
+  <text x="72" y="676" class="p h2">Dernier passage</text>
+  <rect x="72" y="690" width="1056" height="114" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="88" y="716" class="mono">▸ Suivi sur AllDebrid · 1</text>
+  <text x="88" y="736" class="mono" xml:space="preserve">  ✔ ubuntu-24.04.3-desktop-amd64</text>
+  <text x="88" y="756" class="mono" xml:space="preserve">      1 lien(s) publié(s) dans le flux RSS</text>
+  <text x="88" y="788" class="mono">1 avancé(s) · 0 en échec · 0 en attente</text>
+
+  <text x="72" y="840" class="p doux" style="font-size:13px">La page se met à jour toute seule. Les torrents terminés ou refusés restent affichés 7 jours.</text>
+</svg>

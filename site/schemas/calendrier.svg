@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 510" width="1200" height="510" role="img" aria-label="Une semaine dans le calendrier des *arr : les épisodes, films et livres sortis sont téléchargés, ceux à venir sont surveillés et se téléchargeront dès leur sortie">
+  <!--COMMUN-->
+  <style>
+    .jour { font-size: 15px; font-weight: 700; fill: #f1f5f9; }
+    .auj { font-size: 11px; font-weight: 700; fill: #93c5fd; letter-spacing: .08em; }
+    .ct { font-size: 13px; font-weight: 700; fill: #f8fafc; }
+    .cs { font-family: Consolas, "Cascadia Mono", Menlo, monospace; font-size: 11.5px; fill: #94a3b8; }
+    .ok { font-size: 11.5px; font-weight: 700; fill: #6ee7b7; }
+    .attente { font-size: 11.5px; font-weight: 700; fill: #94a3b8; }
+    .encours { font-size: 11.5px; font-weight: 700; fill: #93c5fd; }
+    .leg { font-size: 13px; fill: #cbd5e1; }
+    .colonne { fill: #ffffff; fill-opacity: .025; stroke: #94a3b8; stroke-opacity: .16; }
+    .entete { fill: #1a2440; }
+  </style>
+
+  <rect width="1200" height="510" fill="url(#fond)"/>
+  <rect width="1200" height="510" fill="url(#points)"/>
+
+  <text x="40" y="56" class="titre">Le calendrier : ce qui sort, et ce qui arrivera tout seul</text>
+  <text x="40" y="84" class="soustitre">Une semaine dans le calendrier des *arr (exemple imaginaire). Ce qui est surveillé se télécharge dès sa sortie.</text>
+
+  <!-- Colonnes -->
+  <g>
+    <rect x="40" y="110" width="152" height="40" rx="10" class="entete"/><text x="116" y="136" class="jour" text-anchor="middle">Lundi</text>
+    <rect x="201" y="110" width="152" height="40" rx="10" class="entete"/><text x="277" y="136" class="jour" text-anchor="middle">Mardi</text>
+    <rect x="362" y="110" width="152" height="40" rx="10" class="entete"/><text x="438" y="136" class="jour" text-anchor="middle">Mercredi</text>
+    <rect x="523" y="110" width="152" height="40" rx="10" class="entete" style="fill:#1d3a6e"/><text x="599" y="136" class="jour" text-anchor="middle">Jeudi</text>
+    <rect x="684" y="110" width="152" height="40" rx="10" class="entete"/><text x="760" y="136" class="jour" text-anchor="middle">Vendredi</text>
+    <rect x="845" y="110" width="152" height="40" rx="10" class="entete"/><text x="921" y="136" class="jour" text-anchor="middle">Samedi</text>
+    <rect x="1006" y="110" width="152" height="40" rx="10" class="entete"/><text x="1082" y="136" class="jour" text-anchor="middle">Dimanche</text>
+
+    <rect x="40" y="158" width="152" height="268" rx="10" class="colonne"/>
+    <rect x="201" y="158" width="152" height="268" rx="10" class="colonne"/>
+    <rect x="362" y="158" width="152" height="268" rx="10" class="colonne"/>
+    <rect x="523" y="158" width="152" height="268" rx="10" class="colonne"/>
+    <rect x="523" y="110" width="152" height="316" rx="10" class="accent bleu"/>
+    <text x="599" y="416" class="auj" text-anchor="middle">AUJOURD'HUI</text>
+    <rect x="684" y="158" width="152" height="268" rx="10" class="colonne"/>
+    <rect x="845" y="158" width="152" height="268" rx="10" class="colonne"/>
+    <rect x="1006" y="158" width="152" height="268" rx="10" class="colonne"/>
+  </g>
+
+  <!-- Lundi -->
+  <g>
+    <rect x="48" y="168" width="136" height="74" rx="8" class="carte"/><rect x="48" y="168" width="4" height="74" rx="2" fill="#60a5fa"/>
+    <text x="60" y="191" class="ct">Orbite Basse</text><text x="60" y="209" class="cs">S02 · É05</text><text x="60" y="229" class="ok">✔ téléchargé</text>
+  </g>
+  <!-- Mardi -->
+  <g>
+    <rect x="209" y="168" width="136" height="74" rx="8" class="carte"/><rect x="209" y="168" width="4" height="74" rx="2" fill="#60a5fa"/>
+    <text x="221" y="191" class="ct">Café Minuit</text><text x="221" y="209" class="cs">S01 · É08</text><text x="221" y="229" class="ok">✔ téléchargé</text>
+    <rect x="209" y="252" width="136" height="74" rx="8" class="carte"/><rect x="209" y="252" width="4" height="74" rx="2" fill="#facc15"/>
+    <text x="221" y="275" class="ct">Dernière Escale</text><text x="221" y="293" class="cs">film</text><text x="221" y="313" class="ok">✔ téléchargé</text>
+  </g>
+  <!-- Mercredi -->
+  <g>
+    <rect x="370" y="168" width="136" height="74" rx="8" class="carte"/><rect x="370" y="168" width="4" height="74" rx="2" fill="#60a5fa"/>
+    <text x="382" y="191" class="ct">Le Phare</text><text x="382" y="209" class="cs">S03 · É02</text><text x="382" y="229" class="ok">✔ téléchargé</text>
+  </g>
+  <!-- Jeudi -->
+  <g>
+    <rect x="531" y="168" width="136" height="74" rx="8" class="carte"/><rect x="531" y="168" width="4" height="74" rx="2" fill="#60a5fa"/>
+    <text x="543" y="191" class="ct">Orbite Basse</text><text x="543" y="209" class="cs">S02 · É06</text><text x="543" y="229" class="encours">en route…</text>
+    <path d="M605,225 H655" class="rail bleu"/><path d="M605,225 H655" class="flux bleu"/>
+    <rect x="531" y="252" width="136" height="74" rx="8" class="carte"/><rect x="531" y="252" width="4" height="74" rx="2" fill="#34d399"/>
+    <text x="543" y="275" class="ct">Les Cartographes</text><text x="543" y="293" class="cs">livre audio</text><text x="543" y="313" class="ok">✔ téléchargé</text>
+  </g>
+  <!-- Vendredi -->
+  <g>
+    <rect x="692" y="168" width="136" height="74" rx="8" class="carte"/><rect x="692" y="168" width="4" height="74" rx="2" fill="#60a5fa"/>
+    <text x="704" y="191" class="ct">Café Minuit</text><text x="704" y="209" class="cs">S01 · É09</text><text x="704" y="229" class="attente">● surveillé</text>
+  </g>
+  <!-- Samedi -->
+  <g>
+    <rect x="853" y="168" width="136" height="74" rx="8" class="carte"/><rect x="853" y="168" width="4" height="74" rx="2" fill="#facc15"/>
+    <text x="865" y="191" class="ct">Nuit Polaire</text><text x="865" y="209" class="cs">film</text><text x="865" y="229" class="attente">● surveillé</text>
+  </g>
+  <!-- Dimanche -->
+  <g>
+    <rect x="1014" y="168" width="136" height="74" rx="8" class="carte"/><rect x="1014" y="168" width="4" height="74" rx="2" fill="#60a5fa"/>
+    <text x="1026" y="191" class="ct">Le Phare</text><text x="1026" y="209" class="cs">S03 · É03</text><text x="1026" y="229" class="attente">● surveillé</text>
+    <rect x="1014" y="252" width="136" height="74" rx="8" class="carte"/><rect x="1014" y="252" width="4" height="74" rx="2" fill="#34d399"/>
+    <text x="1026" y="275" class="ct">L'Atlas des vents</text><text x="1026" y="293" class="cs">livre</text><text x="1026" y="313" class="attente">● surveillé</text>
+  </g>
+
+  <!-- Légende -->
+  <tuile nom="sonarr" x="40" y="452" taille="30"/><rect x="78" y="463" width="14" height="8" rx="2" fill="#60a5fa"/><text x="100" y="472" class="leg">séries</text>
+  <tuile nom="radarr" x="170" y="452" taille="30"/><rect x="208" y="463" width="14" height="8" rx="2" fill="#facc15"/><text x="230" y="472" class="leg">films</text>
+  <tuile nom="chaptarr" x="296" y="452" taille="30"/><rect x="334" y="463" width="14" height="8" rx="2" fill="#34d399"/><text x="356" y="472" class="leg">livres et livres audio</text>
+  <text x="600" y="472" class="ok" style="font-size:13px">✔ téléchargé</text><text x="694" y="472" class="leg">déjà dans la médiathèque</text>
+  <text x="870" y="472" class="attente" style="font-size:13px">● surveillé</text><text x="956" y="472" class="leg">téléchargé dès sa sortie</text>
+</svg>

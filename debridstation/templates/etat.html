@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="{{ 5 if (lance or moteur.en_cours) else 60 }}">
+  <title>DebridStation</title>
+  <style>
+    :root {
+      --fond: #f6f7f9; --carte: #ffffff; --texte: #1f2328; --doux: #656d76; --bord: #d8dee4;
+      --accent: #2f6feb; --ok: #1a7f37; --attente: #9a6700; --erreur: #cf222e; --fini: #8c959f;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fond: #0d1117; --carte: #161b22; --texte: #e6edf3; --doux: #8d96a0; --bord: #30363d;
+        --accent: #4493f8; --ok: #3fb950; --attente: #d29922; --erreur: #f85149; --fini: #6e7681;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--fond); color: var(--texte);
+           font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
+    header { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+    h1 { margin: 0; font-size: 24px; }
+    h1 small { font-size: 13px; color: var(--doux); font-weight: normal; margin-left: 6px; }
+    h2 { font-size: 16px; margin: 32px 0 12px; }
+    .sous-titre { color: var(--doux); margin-top: 2px; }
+    button { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 10px 18px;
+             font: inherit; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: default; }
+    .compteurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 24px; }
+    .compteur { background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; padding: 14px 16px; }
+    .compteur strong { display: block; font-size: 26px; line-height: 1.2; }
+    .compteur span { color: var(--doux); font-size: 13px; }
+    .rss { margin-top: 16px; color: var(--doux); font-size: 14px; }
+    code { background: var(--carte); border: 1px solid var(--bord); border-radius: 6px; padding: 2px 6px;
+           font: 13px Consolas, Menlo, monospace; color: var(--texte); word-break: break-all; }
+    .tableau { overflow-x: auto; background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--bord); vertical-align: top; }
+    th { color: var(--doux); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+    tr:last-child td { border-bottom: 0; }
+    td.nom { word-break: break-word; min-width: 280px; }
+    td.nom small { display: block; color: var(--doux); }
+    tr.historise td { color: var(--fini); }
+    .badge { display: inline-block; white-space: nowrap; border-radius: 999px; padding: 2px 10px; font-size: 12px;
+             font-weight: 600; border: 1px solid currentColor; }
+    .recu, .en_cours { color: var(--accent); }
+    .publie { color: var(--ok); }
+    .erreur, .refuse, .abandonne { color: var(--erreur); }
+    .historise { color: var(--fini); }
+    .message { color: var(--erreur); font-size: 13px; max-width: 320px; }
+    .vide { padding: 24px; color: var(--doux); text-align: center; }
+    .avis { margin-top: 20px; padding: 12px 16px; border-radius: 10px; border: 1px solid currentColor; }
+    .avis.ok { color: var(--ok); }
+    .avis.ko { color: var(--erreur); }
+    .supprimer { background: none; color: var(--doux); border: 1px solid var(--bord); padding: 4px 10px;
+                 font-size: 12px; font-weight: normal; }
+    .supprimer:hover { color: var(--erreur); border-color: var(--erreur); }
+    pre { background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; padding: 16px; margin: 0;
+          font: 13px/1.55 Consolas, Menlo, monospace; white-space: pre-wrap; overflow-x: auto; }
+    footer { margin-top: 32px; color: var(--doux); font-size: 13px; }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div>
+      <h1>DebridStation<small>{{ version }}</small></h1>
+      <div class="sous-titre">
+        {% if moteur.en_cours %}
+          Passage en cours…
+        {% elif passage %}
+          Dernier passage le {{ passage['fin'] | heure }} : {{ passage['bilan'] }}
+        {% else %}
+          Premier passage en préparation
+        {% endif %}
+        {% if moteur.prochain and not moteur.en_cours %} · prochain à {{ (moteur.prochain | heure)[-5:] }}{% endif %}
+      </div>
+    </div>
+    <form method="post" action="{{ url_for('lancer') }}">
+      <button type="submit" {% if moteur.en_cours %}disabled{% endif %}>
+        {{ "Passage en cours…" if moteur.en_cours else "Lancer un passage" }}
+      </button>
+    </form>
+  </header>
+
+  {% if avis %}<div class="avis ok">{{ avis }}</div>{% endif %}
+  {% if erreur %}<div class="avis ko">{{ erreur }}</div>{% endif %}
+
+  <section class="compteurs">
+    {% for cle, libelle in etats.items() %}
+      <div class="compteur">
+        <strong class="{{ cle }}">{{ compteurs[cle] }}</strong>
+        <span>{{ libelle }}</span>
+      </div>
+    {% endfor %}
+  </section>
+
+  <p class="rss">Flux RSS pour Download Station : <code>{{ adresse_rss }}</code></p>
+
+  <h2>Torrents</h2>
+  <div class="tableau">
+    {% if torrents %}
+      <table>
+        <thead>
+          <tr><th>Torrent</th><th>État</th><th>AllDebrid</th><th>Liens</th><th>Reçu</th><th>Publié</th><th>Message</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for t in torrents %}
+            <tr class="{{ t['etat'] }}">
+              <td class="nom">
+                {{ t['nom'] | sans_extension }}
+                {% if t['type'] == 'magnet' %}<small>lien magnet</small>{% endif %}
+              </td>
+              <td><span class="badge {{ t['etat'] }}">{{ etats[t['etat']] }}</span></td>
+              <td>{{ t['statut_alldebrid'] or '' }}</td>
+              <td>{{ t['nb_liens'] or '' }}</td>
+              <td>{{ t['recu_le'] | heure }}</td>
+              <td>{{ t['publie_le'] | heure }}</td>
+              <td class="message">{{ t['message'] or '' }}</td>
+              {# message : dernière erreur, ou ce qui a été fait d'un torrent abandonné #}
+              <td>
+                <form method="post" action="{{ url_for('supprimer', identifiant=t['id']) }}"
+                      onsubmit="return confirm('Supprimer ce torrent d\'AllDebrid, de la base et du flux RSS ?')">
+                  <button class="supprimer" type="submit">Supprimer</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="vide">Aucun torrent pour l'instant : ils apparaîtront ici dès qu'un *arr en déposera un.</div>
+    {% endif %}
+  </div>
+
+  {% if passage %}
+    <h2>Dernier passage</h2>
+    <pre>{{ passage['journal'] }}</pre>
+  {% endif %}
+
+  <footer>La page se met à jour toute seule. Les torrents terminés ou refusés restent affichés {{ historique_jours }} jours.</footer>
+
+</main>
+</body>
+</html>

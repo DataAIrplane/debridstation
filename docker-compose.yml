@@ -1,0 +1,35 @@
+services:
+  debridstation:
+    build: .
+    image: debridstation:latest
+    container_name: debridstation
+    # L'utilisateur qui écrit dans les dossiers : celui des *arr, pour que les droits concordent
+    user: "${PUID:-1000}:${PGID:-1000}"
+    # Tous les réglages du .env : clé AllDebrid, durées, adresses et clés des *arr
+    env_file: .env
+    environment:
+      ALLDEBRID_API_KEY: ${ALLDEBRID_API_KEY:?ajouter la clé API AllDebrid dans le fichier .env}
+      TZ: ${TZ:-Europe/Paris}
+    volumes:
+      # Le dossier où Radarr, Sonarr et Chaptarr déposent leurs .torrent (client « Torrent Blackhole »)
+      - ${DOSSIER_TORRENTS:?indiquer le dossier des .torrent dans le fichier .env}:/torrents
+      # La base SQLite et les fichiers .torrent en cours de traitement
+      - ./donnees:/data
+    ports:
+      - "${PORT:-1455}:8080"
+    restart: unless-stopped
+
+  # Facultatif : la base SQLite dans le navigateur, comme phpMyAdmin (http://<machine>:1456)
+  base-web:
+    image: coleifer/sqlite-web:latest
+    container_name: debridstation-base
+    user: "${PUID:-1000}:${PGID:-1000}"
+    environment:
+      SQLITE_DATABASE: debridstation.db
+    volumes:
+      - ./donnees:/data
+    ports:
+      - "${PORT_BASE:-1456}:8080"
+    depends_on:
+      - debridstation
+    restart: unless-stopped

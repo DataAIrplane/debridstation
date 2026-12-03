@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-label="Vous ajoutez un film depuis votre téléphone ; Radarr le cherche, AllDebrid le télécharge, DebridStation et Download Station le rapatrient, et il apparaît dans Plex">
+  <!--COMMUN-->
+  <defs>
+    <linearGradient id="p1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+    <linearGradient id="p2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#c2410c"/></linearGradient>
+    <linearGradient id="p3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+    <linearGradient id="p4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ee7b7"/><stop offset="1" stop-color="#065f46"/></linearGradient>
+    <linearGradient id="p5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fca5a5"/><stop offset="1" stop-color="#7f1d1d"/></linearGradient>
+    <linearGradient id="p6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5b4fc"/><stop offset="1" stop-color="#312e81"/></linearGradient>
+    <linearGradient id="ecran" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151b26"/><stop offset="1" stop-color="#0b0f16"/></linearGradient>
+    <symbol id="deco" viewBox="0 0 66 96">
+      <circle cx="46" cy="28" r="11" fill="#fff" opacity=".4"/>
+      <path d="M0 68 L18 50 L32 62 L48 44 L66 58 V96 H0z" fill="#000" opacity=".28"/>
+    </symbol>
+  </defs>
+  <style>
+    .grand { font-size: 34px; font-weight: 800; fill: #ffffff; letter-spacing: -.015em; }
+    .accentplex { fill: #e5a00d; }
+    .tel { font-size: 12px; fill: #94a3b8; }
+    .telt { font-size: 15px; font-weight: 700; fill: #f8fafc; }
+    .pt { font-size: 9.5px; font-weight: 700; fill: #fff; }
+    .lab { font-size: 12.5px; font-weight: 700; fill: #cbd5e1; }
+    .ecrant { font-size: 13px; font-weight: 700; fill: #f1f5f9; }
+    .nouveau { animation: apparait 6s ease-out infinite; }
+    @keyframes apparait { 0%, 55% { opacity: 0; transform: translateY(8px); } 70%, 100% { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .nouveau { animation: none; } }
+  </style>
+
+  <rect width="1200" height="500" fill="url(#fond)"/>
+  <rect width="1200" height="500" fill="url(#points)"/>
+
+  <text x="40" y="66" class="grand">Vous choisissez. Le reste arrive <tspan class="accentplex">tout seul dans Plex</tspan>.</text>
+  <text x="40" y="98" class="soustitre">Radarr, Sonarr et Chaptarr cherchent, AllDebrid télécharge, le NAS rapatrie. Films et séries s'affichent dans Plex, les livres rejoignent leur dossier.</text>
+
+  <!-- Le flux, derrière les logos -->
+  <path d="M262,312 H742" class="rail vert"/>
+  <path d="M262,312 H742" class="flux vert"/>
+
+  <!-- Le téléphone -->
+  <g filter="url(#ombre)">
+    <rect x="70" y="140" width="192" height="330" rx="30" fill="#0b1222" stroke="#94a3b8" stroke-opacity=".45" stroke-width="2"/>
+  </g>
+  <rect x="80" y="150" width="172" height="310" rx="22" fill="url(#ecran)"/>
+  <rect x="140" y="158" width="52" height="6" rx="3" fill="#1e293b"/>
+  <text x="96" y="194" class="tel">Ajouter un film</text>
+  <rect x="96" y="206" width="140" height="32" rx="8" fill="#1e293b"/>
+  <use href="#i-recherche" x="102" y="212" width="20" height="20"/>
+  <text x="130" y="227" class="tel" style="fill:#e2e8f0">Sprite Fright</text>
+  <rect x="96" y="252" width="66" height="96" rx="6" fill="url(#p4)"/>
+  <use href="#deco" x="96" y="252" width="66" height="96"/>
+  <text x="172" y="270" class="telt" style="font-size:13px">Sprite</text>
+  <text x="172" y="287" class="telt" style="font-size:13px">Fright</text>
+  <text x="172" y="306" class="tel">1080p</text>
+  <text x="172" y="323" class="tel">Français</text>
+  <rect x="96" y="364" width="140" height="38" rx="10" fill="#10b981"/>
+  <text x="166" y="388" class="telt" text-anchor="middle" style="font-size:14px">+ Ajouter</text>
+  <text x="166" y="432" class="tel" text-anchor="middle">depuis le canapé</text>
+
+  <!-- La chaîne -->
+  <tuile nom="radarr" x="296" y="252" taille="38"/>
+  <tuile nom="sonarr" x="296" y="294" taille="38"/>
+  <tuile nom="chaptarr" x="296" y="336" taille="38"/>
+  <text x="315" y="396" class="lab" text-anchor="middle">*arr</text>
+
+  <use href="#i-alldebrid" x="390" y="284" width="56" height="56" filter="url(#ombre)"/>
+  <text x="418" y="364" class="lab" text-anchor="middle">AllDebrid</text>
+
+  <use href="#i-debridstation" x="490" y="284" width="56" height="56" filter="url(#ombre)"/>
+  <text x="518" y="364" class="lab" text-anchor="middle">DebridStation</text>
+
+  <tuile nom="synology-download-station" x="600" y="284" taille="56"/>
+  <text x="628" y="364" class="lab" text-anchor="middle">Download Station</text>
+
+  <!-- La télévision -->
+  <g filter="url(#ombre)">
+    <rect x="742" y="140" width="420" height="282" rx="14" fill="#0b1222" stroke="#94a3b8" stroke-opacity=".45" stroke-width="2"/>
+  </g>
+  <rect x="754" y="152" width="396" height="258" rx="6" fill="url(#ecran)"/>
+  <path d="M932,422 h40 l8,24 h-56z" fill="#1e293b"/>
+  <rect x="890" y="444" width="124" height="8" rx="4" fill="#1e293b"/>
+
+  <tuile nom="plex" x="766" y="162" taille="24"/>
+  <text x="798" y="179" class="ecrant">Ajoutés récemment</text>
+
+  <g>
+    <rect x="768" y="196" width="66" height="96" rx="5" fill="url(#p1)"/><use href="#deco" x="768" y="196" width="66" height="96"/>
+    <text x="774" y="284" class="pt">Sintel</text>
+    <rect x="845" y="196" width="66" height="96" rx="5" fill="url(#p2)"/><use href="#deco" x="845" y="196" width="66" height="96"/>
+    <text x="851" y="284" class="pt">Spring</text>
+    <rect x="922" y="196" width="66" height="96" rx="5" fill="url(#p3)"/><use href="#deco" x="922" y="196" width="66" height="96"/>
+    <text x="928" y="272" class="pt">Tears</text><text x="928" y="284" class="pt">of Steel</text>
+    <rect x="999" y="196" width="66" height="96" rx="5" fill="url(#p5)"/><use href="#deco" x="999" y="196" width="66" height="96"/>
+    <text x="1005" y="284" class="pt">Charge</text>
+  </g>
+  <g class="nouveau">
+    <rect x="1076" y="196" width="66" height="96" rx="5" fill="url(#p4)"/><use href="#deco" x="1076" y="196" width="66" height="96"/>
+    <text x="1082" y="272" class="pt">Sprite</text><text x="1082" y="284" class="pt">Fright</text>
+    <rect x="1080" y="200" width="44" height="14" rx="4" fill="#e5a00d"/>
+    <text x="1102" y="210.5" class="pt" text-anchor="middle" style="font-size:8px;fill:#0b1222">NOUVEAU</text>
+  </g>
+  <g>
+    <rect x="768" y="304" width="66" height="96" rx="5" fill="url(#p6)"/><use href="#deco" x="768" y="304" width="66" height="96"/>
+    <text x="774" y="380" class="pt">Big Buck</text><text x="774" y="392" class="pt">Bunny</text>
+    <rect x="845" y="304" width="66" height="96" rx="5" fill="url(#p2)"/><use href="#deco" x="845" y="304" width="66" height="96"/>
+    <text x="851" y="392" class="pt">Agent 327</text>
+    <rect x="922" y="304" width="66" height="96" rx="5" fill="url(#p4)"/><use href="#deco" x="922" y="304" width="66" height="96"/>
+    <text x="928" y="392" class="pt">Coffee Run</text>
+    <rect x="999" y="304" width="66" height="96" rx="5" fill="url(#p1)"/><use href="#deco" x="999" y="304" width="66" height="96"/>
+    <text x="1005" y="380" class="pt">Cosmos</text><text x="1005" y="392" class="pt">Laundromat</text>
+    <rect x="1076" y="304" width="66" height="96" rx="5" fill="url(#p3)"/><use href="#deco" x="1076" y="304" width="66" height="96"/>
+    <text x="1082" y="392" class="pt">Caminandes</text>
+  </g>
+</svg>
