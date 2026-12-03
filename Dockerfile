@@ -27,5 +27,5 @@ COPY tests ./tests
 RUN python -m pytest -q
 
 
-# L'image finale, celle que construit docker compose
+# L'image finale, celle que publie GitHub (.github/workflows/publier.yml)
 FROM application
