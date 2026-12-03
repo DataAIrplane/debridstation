@@ -2,6 +2,8 @@
 
 Radarr, Sonarr et Chaptarr trouvent un torrent ; **AllDebrid** le télécharge à leur place ; **Download Station** (Synology) récupère les fichiers en téléchargement direct sur le NAS. Aucun client BitTorrent ne tourne chez vous.
 
+**Le guide complet**, de la machine virtuelle vide au premier téléchargement importé dans la médiathèque : **https://debridstation.dataairplane.com**
+
 ```
 Radarr / Sonarr / Chaptarr
    │  client « Torrent Blackhole » : dépose un .torrent (ou un .magnet)
@@ -28,7 +30,7 @@ Un passage a lieu toutes les 5 minutes. À chaque passage, chaque torrent avance
 
 ## Installation
 
-Prérequis : Docker avec `docker compose`, un compte AllDebrid, et un dossier partagé entre les *arr et DebridStation.
+Prérequis : Docker avec `docker compose`, un compte AllDebrid, et un dossier partagé entre les *arr et DebridStation. Le pas-à-pas complet, NAS, VM et réglages des *arr compris, est sur [le site](https://debridstation.dataairplane.com/installation.html) ; en voici l'essentiel.
 
 Deux fichiers suffisent : l'image Docker est publiée sur `ghcr.io/dataairplane/debridstation`.
 
