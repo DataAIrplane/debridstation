@@ -103,3 +103,69 @@ progression();
 
 // Sur téléphone, la liste des étapes est repliée au départ
 if (matchMedia("(max-width: 960px)").matches) document.querySelectorAll(".etapes-menu details").forEach((d) => d.removeAttribute("open"));
+
+// ---------------------------------------------------------------- Agrandir un schéma
+const visionneuse = document.querySelector(".visionneuse");
+document.querySelectorAll(".agrandir").forEach((lien) => lien.addEventListener("click", (e) => {
+  if (!visionneuse?.showModal) return; // navigateur trop ancien : le lien ouvre l'image
+  e.preventDefault();
+  const image = lien.querySelector("img");
+  visionneuse.querySelector("img").src = lien.href;
+  visionneuse.querySelector("img").alt = image?.alt || "";
+  visionneuse.querySelector("figcaption").textContent = lien.closest("figure")?.querySelector("figcaption")?.textContent || "";
+  visionneuse.querySelector(".ouvrir").href = lien.href;
+  visionneuse.showModal();
+}));
+// Un clic à côté du schéma ferme la fenêtre
+visionneuse?.addEventListener("click", (e) => { if (e.target === visionneuse) visionneuse.close(); });
+
+// ---------------------------------------------------------------- Lecture, retour en haut
+const barreLecture = document.querySelector("[data-lecture]");
+const boutonHaut = document.querySelector("[data-haut]");
+function defilement() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  if (barreLecture) barreLecture.style.width = max > 0 ? `${Math.min(100, (scrollY / max) * 100)}%` : "0";
+  boutonHaut?.classList.toggle("visible", scrollY > 700);
+}
+addEventListener("scroll", defilement, { passive: true });
+defilement();
+boutonHaut?.addEventListener("click", () => scrollTo({ top: 0 }));
+
+// ---------------------------------------------------------------- Sommaire : la partie en cours de lecture
+const liensSommaire = [...document.querySelectorAll(".sommaire-page a")];
+if (liensSommaire.length) {
+  const titres = liensSommaire.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+  const marquer = () => {
+    // La dernière partie dont le titre est dans le premier tiers de l'écran
+    let actuel = titres[0];
+    for (const t of titres) if (t.getBoundingClientRect().top < Math.max(160, innerHeight * .33)) actuel = t;
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) actuel = titres[titres.length - 1];
+    liensSommaire.forEach((a) => a.classList.toggle("active", a.hash === `#${actuel.id}`));
+  };
+  addEventListener("scroll", marquer, { passive: true });
+  marquer();
+}
+// Sur téléphone, choisir une partie referme le sommaire
+document.querySelectorAll(".sommaire-mobile a").forEach((a) => a.addEventListener("click", () => a.closest("details").removeAttribute("open")));
+
+// ---------------------------------------------------------------- FAQ : ouvrir la question visée par l'adresse
+function ouvrirQuestion() {
+  const cible = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  if (cible?.matches("details.question")) { cible.open = true; cible.scrollIntoView(); }
+}
+addEventListener("hashchange", ouvrirQuestion);
+ouvrirQuestion();
+
+// ---------------------------------------------------------------- Dépannage : filtrer les symptômes
+const sansAccents = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+document.querySelectorAll("[data-filtre-pannes]").forEach((champ) => champ.addEventListener("input", () => {
+  const mots = sansAccents(champ.value).split(/\s+/).filter(Boolean);
+  let visibles = 0;
+  document.querySelectorAll(".panne").forEach((panne) => {
+    const texte = sansAccents(panne.textContent);
+    const garde = mots.every((m) => texte.includes(m));
+    panne.hidden = !garde;
+    visibles += garde;
+  });
+  document.querySelector(".aucune-panne").hidden = visibles > 0;
+}));

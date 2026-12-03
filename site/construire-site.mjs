@@ -57,32 +57,53 @@ function convertir(markdown, decalage = 0) {
       + "</li>").join("") + `</${balise}>`);
   };
 
+  // Un bloc de code, lu à partir de la ligne « ``` »
+  const blocCode = () => {
+    const langue = lignes[i].slice(3).trim();
+    const code = [];
+    i++;
+    while (i < lignes.length && !lignes[i].startsWith("```")) code.push(lignes[i++]);
+    i++;
+    const etiquette = { bash: "Terminal", yaml: "docker-compose.yml" }[langue] ?? "Texte";
+    const icone = langue === "bash" ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 4 4-4 4M12 16h7"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg>';
+    return `<div class="code"><div class="code-tete"><span>${icone}${etiquette}</span><button class="copier" type="button">Copier</button></div>`
+      + `<pre data-langue="${langue}"><code>${echapper(code.join("\n"))}</code></pre></div>`;
+  };
+
   while (i < lignes.length) {
     const ligne = lignes[i];
     if (!ligne.trim() || /^---+$/.test(ligne)) { i++; continue; }
 
-    if (ligne.startsWith("```")) {
-      const langue = ligne.slice(3).trim();
-      const code = [];
-      i++;
-      while (i < lignes.length && !lignes[i].startsWith("```")) code.push(lignes[i++]);
-      i++;
-      const etiquette = { bash: "Terminal", yaml: "docker-compose.yml" }[langue] ?? "";
-      html.push(`<div class="code"><div class="code-tete"><span>${etiquette}</span><button class="copier" type="button">Copier</button></div>`
-        + `<pre data-langue="${langue}"><code>${echapper(code.join("\n"))}</code></pre></div>`);
-      continue;
-    }
+    if (ligne.startsWith("```")) { html.push(blocCode()); continue; }
     const titre = ligne.match(/^(#{1,4})\s+(.*)$/);
     if (titre) {
       const niveau = Math.max(2, titre[1].length - decalage);
-      html.push(`<h${niveau} id="${ancre(sansMarkdown(titre[2]))}">${enLigne(titre[2])}</h${niveau}>`);
+      const id = ancre(sansMarkdown(titre[2]));
+      html.push(`<h${niveau} id="${id}">${enLigne(titre[2])}<a class="lien-ancre" href="#${id}" aria-hidden="true" tabindex="-1">#</a></h${niveau}>`);
       i++;
       continue;
     }
     if (ligne.startsWith(">")) {
       const bloc = [];
       while (i < lignes.length && lignes[i].startsWith(">")) bloc.push(lignes[i++].replace(/^>\s?/, ""));
-      html.push(`<aside class="encadre"><p>${enLigne(bloc.join(" "))}</p></aside>`);
+      const texte = bloc.join(" ");
+      const sorte = /^\*\*(Avant de commencer|Attention)/.test(texte) ? "attention" : "info";
+      const icone = sorte === "attention" ? '<path d="M12 3 2 20h20zM12 10v4M12 17h.01"/>' : '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>';
+      html.push(`<aside class="encadre ${sorte}"><svg viewBox="0 0 24 24" aria-hidden="true">${icone}</svg><p>${enLigne(texte)}</p></aside>`);
+      continue;
+    }
+    // « **Résultat attendu** : … », et le bloc de code qui suit quand la phrase s'arrête sur « : »
+    if (ligne.startsWith("**Résultat attendu**")) {
+      const reste = ligne.replace(/^\*\*Résultat attendu\*\*\s*:?\s*/, "");
+      i++;
+      let code = "";
+      if (!reste) {
+        while (i < lignes.length && !lignes[i].trim()) i++;
+        if (lignes[i]?.startsWith("```")) code = blocCode();
+      }
+      html.push(`<div class="attendu"><p class="attendu-titre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Résultat attendu</p>`
+        + (reste ? `<p>${enLigne(reste)}</p>` : "") + code + "</div>");
       continue;
     }
     if (ligne.startsWith("|")) {
@@ -104,6 +125,50 @@ function convertir(markdown, decalage = 0) {
     html.push(contenu.startsWith("<figure>") ? contenu : `<p>${contenu}</p>`);
   }
   return html.join("\n");
+}
+
+// Le sommaire « Sur cette page », tiré des <h2> d'une page : à droite sur ordinateur, replié en haut sur téléphone
+function sommairePage(html) {
+  const titres = [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)]
+    .map(([, id, t]) => ({ id, texte: t.replace(/<a class="lien-ancre"[\s\S]*?<\/a>/, "").replace(/<[^>]+>/g, "") }));
+  if (titres.length < 2) return null;
+  const liste = `<ol>${titres.map((t) => `<li><a href="#${t.id}">${t.texte}</a></li>`).join("")}</ol>`;
+  return {
+    cote: `<aside class="cote"><nav class="sommaire-page" aria-label="Sur cette page"><p>Sur cette page</p>${liste}</nav></aside>`,
+    haut: `<details class="sommaire-mobile"><summary>Sur cette page</summary>${liste}</details>`,
+  };
+}
+
+// Le fil d'Ariane : [texte, adresse], la dernière sans adresse
+const fil = (...liens) => `<nav class="fil" aria-label="Fil d'Ariane"><ol><li><a href="index.html">Accueil</a></li>`
+  + liens.map(([texte, href]) => `<li>${href ? `<a href="${href}">${texte}</a>` : `<span aria-current="page">${texte}</span>`}</li>`).join("")
+  + "</ol></nav>";
+
+const majuscule = (t) => t.replace(/^\p{Ll}/u, (c) => c.toUpperCase());
+
+// Le tableau du dépannage devient une fiche par symptôme, qu'on peut filtrer
+function fichesPannes(markdown) {
+  const rangees = markdown.split("\n").filter((l) => l.startsWith("|")).slice(2);
+  const fiches = rangees.map((r) => {
+    const [symptome, cause, solution] = r.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+    return `<article class="panne"><h2>${enLigne(majuscule(symptome))}</h2><dl>`
+      + `<div><dt>Cause probable</dt><dd>${enLigne(majuscule(cause))}</dd></div>`
+      + `<div class="solution"><dt>Solution</dt><dd>${enLigne(majuscule(solution))}</dd></div></dl></article>`;
+  });
+  return `<div class="filtre-pannes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>`
+    + `<input type="search" aria-label="Filtrer les symptômes" placeholder="Un mot du symptôme ou du message : AllDebrid, NFS, 404…" data-filtre-pannes></div>`
+    + `<div class="pannes">${fiches.join("")}</div>`
+    + `<p class="aucune-panne" hidden>Aucun symptôme ne correspond. Le journal dit presque toujours ce qui ne va pas : voir <a href="au-quotidien.html#les-journaux">Les journaux</a>.</p>`;
+}
+
+// La FAQ : une question par volet, qu'on ouvre d'un clic
+function voletsFaq(markdown) {
+  return `<div class="questions">` + markdown.split(/\n(?=## )/).filter((s) => s.startsWith("## ")).map((bloc) => {
+    const [premiere, ...reste] = bloc.split("\n");
+    const question = premiere.replace(/^##\s+/, "");
+    return `<details class="question" id="${ancre(sansMarkdown(question))}"><summary><h2>${enLigne(question)}</h2></summary>`
+      + `<div class="reponse">${convertir(reste.join("\n"))}</div></details>`;
+  }).join("") + "</div>";
 }
 
 // ------------------------------------------------------------------ Le guide, découpé en sections
@@ -128,7 +193,7 @@ const ETAPES = [...sections.keys()].filter((t) => /^\d+\.\s/.test(t)).map((t) =>
 
 const PAGES = [
   {
-    fichier: "comment-ca-marche.html", menu: "comment", titre: "Comment ça marche",
+    fichier: "comment-ca-marche.html", menu: "comment", titre: "Comment ça marche", surtitre: "Le principe",
     description: "Les *arr, AllDebrid et Download Station : le rôle de chacun, l'architecture, le parcours d'un téléchargement et les limites de DebridStation.",
     chapeau: "Chez moi, tout tourne sur un NAS Synology : Download Station, Plex, et une machine virtuelle Ubuntu qui héberge les *arr et DebridStation. Ce n'est pas une obligation : les *arr et DebridStation tournent sur n'importe quelle machine Linux de la maison. Seul Download Station demande un Synology.",
     contenu: () => [
@@ -140,20 +205,20 @@ const PAGES = [
     ].join("\n"),
   },
   {
-    fichier: "legalite.html", menu: "", titre: "Et la légalité ?",
+    fichier: "legalite.html", menu: "", titre: "Et la légalité ?", surtitre: "À lire avant d'installer",
     description: "BitTorrent, AllDebrid et les *arr sont légaux ; ce que vous téléchargez peut ne pas l'être. Ce que vous pouvez télécharger en toute légalité.",
     contenu: () => convertir(section("Et la légalité ?"), 1),
   },
   {
-    fichier: "au-quotidien.html", menu: "quotidien", titre: "Au quotidien",
+    fichier: "au-quotidien.html", menu: "quotidien", titre: "Au quotidien", surtitre: "Une fois installé",
     description: "La page d'état, nzb360 sur le téléphone, la base de données, les journaux, les mises à jour, les réglages et les sauvegardes de DebridStation.",
     contenu: () => convertir(section("Au quotidien"), 1),
   },
   {
-    fichier: "depannage.html", menu: "depannage", titre: "Dépannage",
+    fichier: "depannage.html", menu: "depannage", titre: "Dépannage", surtitre: "Quand ça coince",
     description: "Les problèmes les plus courants avec DebridStation, les *arr, AllDebrid et Download Station, leur cause probable et leur solution.",
     chapeau: "Un symptôme, sa cause probable, et ce qu'il faut faire. Le journal de DebridStation dit presque toujours ce qui ne va pas : <code>docker compose logs debridstation</code>, dans <code>/opt/debridstation</code>.",
-    contenu: () => convertir(section("Dépannage"), 1),
+    contenu: () => fichesPannes(section("Dépannage")),
   },
 ];
 
@@ -213,11 +278,24 @@ ${MENU.map(([cle, href, nom]) => `      <a href="${href}"${cle === menu ? ' aria
       <a class="github" href="${GITHUB}"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
     </nav>
   </div>
+  ${titre ? '<div class="lecture" aria-hidden="true"><div data-lecture></div></div>' : ""}
 </header>
 
 <main>
 ${corps}
 </main>
+
+<button class="haut" type="button" aria-label="Revenir en haut de la page" data-haut>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+</button>
+
+<dialog class="visionneuse" aria-label="Schéma agrandi">
+  <form method="dialog"><button class="fermer" aria-label="Fermer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button></form>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <a class="ouvrir" href="" target="_blank" rel="noopener">Ouvrir l'image seule ↗</a>
+</dialog>
 
 <footer class="pied">
   <div class="conteneur">
@@ -237,15 +315,23 @@ ${corps}
 `;
 }
 
-// Une page de texte : titre, chapeau, contenu
-const pageTexte = ({ titre, surtitre = "", chapeau = "", contenu }) => `<div class="conteneur doc">
+// Une page de texte : fil d'Ariane, titre, chapeau, contenu, et son sommaire s'il a au moins deux parties
+function pageTexte({ titre, surtitre = "", chapeau = "", contenu }) {
+  const sommaire = sommairePage(contenu);
+  return `<div class="conteneur doc${sommaire ? " avec-sommaire" : ""}">
   <article class="contenu">
-    ${surtitre ? `<p class="surtitre">${surtitre}</p>` : ""}
-    <h1>${echapper(titre)}</h1>
-    ${chapeau ? `<p class="chapeau">${chapeau}</p>` : ""}
+    <header class="tete-page">
+      ${fil([echapper(titre)])}
+      ${surtitre ? `<p class="surtitre">${surtitre}</p>` : ""}
+      <h1>${echapper(titre)}</h1>
+      ${chapeau ? `<p class="chapeau">${chapeau}</p>` : ""}
+    </header>
+    ${sommaire ? sommaire.haut : ""}
 ${contenu}
   </article>
+  ${sommaire ? sommaire.cote : ""}
 </div>`;
+}
 
 // ------------------------------------------------------------------ L'installation
 
@@ -277,11 +363,22 @@ function pageEtape(etape) {
   const precedente = ETAPES.find((e) => e.numero === etape.numero - 1);
   const suivante = ETAPES.find((e) => e.numero === etape.numero + 1);
   const contenu = convertir(section(etape.titre), 1);
-  return `<div class="conteneur doc avec-menu">
+  const sommaire = sommairePage(contenu);
+  return `<div class="conteneur doc avec-menu${sommaire ? " avec-sommaire" : ""}">
   ${sommaireEtapes(etape.numero)}
   <article class="contenu">
-    <p class="surtitre">Étape ${etape.numero} sur ${ETAPES.length}</p>
-    <h1 id="${ancre(etape.titre)}">${enLigne(etape.nom)}</h1>
+    <header class="tete-page tete-etape">
+      ${fil(["Installation", "installation.html"], [`Étape ${etape.numero}`])}
+      <div class="etape-titre">
+        <span class="grand-numero" aria-hidden="true">${etape.numero}</span>
+        <div>
+          <p class="surtitre">Étape ${etape.numero} sur ${ETAPES.length}</p>
+          <h1 id="${ancre(etape.titre)}">${enLigne(etape.nom)}</h1>
+        </div>
+      </div>
+      <ol class="segments" aria-hidden="true">${ETAPES.map((e) => `<li data-etape="${e.numero}"${e.numero === etape.numero ? ' class="actuelle"' : ""}></li>`).join("")}</ol>
+    </header>
+    ${sommaire ? sommaire.haut : ""}
 ${contenu}
     <div class="fin-etape">
       <button class="bouton secondaire" type="button" data-terminer="${etape.numero}">Marquer cette étape comme terminée</button>
@@ -291,6 +388,7 @@ ${contenu}
       ${suivante ? `<a class="suivante" href="${suivante.fichier}"><span>Étape ${suivante.numero} →</span>${echapper(sansMarkdown(suivante.nom))}</a>` : `<a class="suivante" href="au-quotidien.html"><span>Ensuite →</span>Au quotidien</a>`}
     </nav>
   </article>
+  ${sommaire ? sommaire.cote : ""}
 </div>`;
 }
 
@@ -299,10 +397,13 @@ function pageInstallation() {
   return `<div class="conteneur doc avec-menu">
   ${sommaireEtapes(0)}
   <article class="contenu">
-    <p class="surtitre">Installation</p>
-    <h1>Avant de commencer</h1>
-    <p class="chapeau">Onze étapes, de la machine virtuelle vide au premier téléchargement importé dans la médiathèque, avec chaque commande, chaque réglage et ce qu'il doit afficher. Comptez une après-midi. Votre progression est retenue par votre navigateur : vous pouvez reprendre plus tard.</p>
-    <aside class="encadre"><p><strong>Avant d'aller plus loin</strong>, lisez la page <a href="legalite.html">Et la légalité ?</a> : cet outil sert à automatiser des téléchargements légaux.</p></aside>
+    <header class="tete-page">
+      ${fil(["Installation"])}
+      <p class="surtitre">Installation</p>
+      <h1>Avant de commencer</h1>
+      <p class="chapeau">Onze étapes, de la machine virtuelle vide au premier téléchargement importé dans la médiathèque, avec chaque commande, chaque réglage et ce qu'il doit afficher. Comptez une après-midi. Votre progression est retenue par votre navigateur : vous pouvez reprendre plus tard.</p>
+    </header>
+    <aside class="encadre attention"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4M12 17h.01"/></svg><p><strong>Avant d'aller plus loin</strong>, lisez la page <a href="legalite.html">Et la légalité ?</a> : cet outil sert à automatiser des téléchargements légaux.</p></aside>
 ${convertir("## Ce qu'il vous faut\n" + section("Ce qu'il vous faut"))}
     ${formulaireValeurs(false)}
     <h2 id="les-etapes">Les onze étapes</h2>
@@ -343,7 +444,8 @@ for (const p of ["faq", "mentions-legales"]) {
   pages.push({
     fichier: `${p}.html`,
     html: gabarit({ titre, description, menu: p === "faq" ? "faq" : "", adapter: true,
-      corps: pageTexte({ titre, chapeau: enLigne(chapeau), contenu: convertir(corps.join("\n\n")) }) }),
+      corps: pageTexte({ titre, surtitre: p === "faq" ? "Aide" : "Informations", chapeau: enLigne(chapeau),
+        contenu: p === "faq" ? voletsFaq(corps.join("\n\n")) : convertir(corps.join("\n\n")) }) }),
   });
 }
 
