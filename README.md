@@ -30,15 +30,20 @@ Un passage a lieu toutes les 5 minutes. À chaque passage, chaque torrent avance
 
 Prérequis : Docker avec `docker compose`, un compte AllDebrid, et un dossier partagé entre les *arr et DebridStation.
 
+Deux fichiers suffisent : l'image Docker est publiée sur `ghcr.io/dataairplane/debridstation`.
+
 ```bash
-git clone <adresse du dépôt> debridstation && cd debridstation
-cp .env.example .env
+sudo mkdir -p /opt/debridstation && sudo chown $USER: /opt/debridstation && cd /opt/debridstation
+curl -fsSLO https://raw.githubusercontent.com/DataAIrplane/debridstation/main/docker-compose.yml
+curl -fsSL https://raw.githubusercontent.com/DataAIrplane/debridstation/main/.env.example -o .env
 nano .env                      # clé AllDebrid, dossier des .torrent, PUID et PGID
 mkdir donnees                  # avant le premier lancement, pour qu'il appartienne au bon utilisateur
-docker compose up -d --build
+docker compose up -d
 ```
 
-La page d'état est sur `http://<machine>:1455`.
+La page d'état est sur `http://<machine>:1455`. Pour mettre à jour : `docker compose pull && docker compose up -d`.
+
+Pour construire l'image vous-même, depuis une copie du dépôt : `docker build -t ghcr.io/dataairplane/debridstation:latest .`, puis `docker compose up -d`.
 
 ### Dans Radarr, Sonarr et Chaptarr
 

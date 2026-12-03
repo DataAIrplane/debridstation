@@ -1,7 +1,7 @@
 services:
   debridstation:
-    build: .
-    image: debridstation:latest
+    # L'image publiée à chaque version ; « docker compose pull » récupère la dernière
+    image: ghcr.io/dataairplane/debridstation:latest
     container_name: debridstation
     # L'utilisateur qui écrit dans les dossiers : celui des *arr, pour que les droits concordent
     user: "${PUID:-1000}:${PGID:-1000}"
