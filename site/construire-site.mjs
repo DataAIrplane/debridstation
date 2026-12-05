@@ -252,11 +252,12 @@ const SYMBOLES = `<svg width="0" height="0" style="position:absolute" aria-hidde
   <defs>
     <linearGradient id="g-vert" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7b7"/><stop offset="1" stop-color="#059669"/></linearGradient>
     <linearGradient id="g-orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset="1" stop-color="#ea580c"/></linearGradient>
+    <linearGradient id="g-ambre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#d97706"/></linearGradient>
     <symbol id="i-debridstation" viewBox="0 0 44 44">
-      <rect width="44" height="44" rx="11" fill="url(#g-vert)"/>
-      <path d="M15 11v8a7 7 0 0 0 14 0v-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-      <path d="M12.5 11h5M26.5 11h5" stroke="#064e3b" stroke-width="3" stroke-linecap="round"/>
-      <path d="M22 26v9m-4-4 4 4 4-4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect width="44" height="44" rx="11" fill="url(#g-ambre)"/>
+      <path d="M15 11v8a7 7 0 0 0 14 0v-8" fill="none" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/>
+      <path d="M12.5 11h5M26.5 11h5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <path d="M22 26v9m-4-4 4 4 4-4" fill="none" stroke="#1c1917" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
     <symbol id="i-alldebrid" viewBox="0 0 44 44">
       <rect width="44" height="44" rx="11" fill="url(#g-orange)"/>
