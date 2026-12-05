@@ -316,6 +316,7 @@ function gabarit({ fichier, titre, description, menu = "", corps, adapter = fals
   <title>${echapper(titrePage)}</title>
   <meta name="description" content="${echapper(description)}">
   ${indexable ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content="noindex">'}
+  <meta name="google-site-verification" content="k-k_NhIn2D2X0RGjRYRgeUNdsvxiJjtof-_IETWcWyE">
   <meta name="theme-color" content="#080d1a">
   <link rel="icon" href="images/icone.svg" type="image/svg+xml">
   <link rel="icon" href="/icone-96.png" sizes="96x96" type="image/png">
