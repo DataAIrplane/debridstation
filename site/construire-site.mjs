@@ -6,6 +6,7 @@
 // Avant : node construire-schemas.mjs, si un schéma a changé.
 
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, rmSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,6 +16,13 @@ const sortie = join(dossier, "public");
 const lire = (chemin) => readFileSync(chemin, "utf8").replace(/\r\n/g, "\n");
 
 const GITHUB = "https://github.com/DataAIrplane/debridstation";
+// L'adresse officielle : URL canoniques, aperçus de partage, plan du site, robots.txt
+const SITE = "https://debridstation.dataairplane.com";
+const NOM = "DebridStation";
+const DESCRIPTION_SITE = "Le guide pour relier Radarr, Sonarr et Chaptarr à AllDebrid et Download Station : une médiathèque Plex qui se remplit toute seule, sans client BitTorrent.";
+
+// L'adresse publique d'une page : sans « .html » (cleanUrls dans vercel.json), l'accueil en « / »
+const adresse = (fichier) => `${SITE}/${fichier === "index.html" ? "" : fichier.replace(/\.html$/, "")}`;
 
 // ------------------------------------------------------------------ Markdown
 
@@ -189,6 +197,22 @@ const ETAPES = [...sections.keys()].filter((t) => /^\d+\.\s/.test(t)).map((t) =>
   return { numero: Number(numero), nom, titre: t, fichier: `etape-${numero}.html` };
 });
 
+// La description de chaque étape pour les moteurs de recherche (155 caractères au plus) :
+// ce que l'on y fait, avec les mots que l'on cherche
+const DESCRIPTIONS_ETAPES = {
+  1: "Créer les dossiers partagés du Synology, activer NFS, autoriser la VM et installer Download Station.",
+  2: "Créer une VM Ubuntu dans Virtual Machine Manager du Synology, lui donner une adresse fixe, ses mises à jour et un pare-feu.",
+  3: "Monter en NFS les dossiers partagés du NAS Synology dans la VM Ubuntu, au démarrage, et vérifier les droits d'écriture.",
+  4: "Installer Prowlarr, Radarr et Sonarr sur Ubuntu en services systemd, depuis leurs versions officielles.",
+  5: "Installer Docker et Docker Compose sur Ubuntu depuis le dépôt officiel, pour Chaptarr et DebridStation.",
+  6: "Installer Chaptarr dans Docker pour gérer livres et livres audio, à côté de Radarr et Sonarr.",
+  7: "Installer DebridStation avec Docker Compose : la clé API AllDebrid, le fichier .env, les clés des *arr et la page d'état.",
+  8: "Configurer Prowlarr : ajouter des indexeurs, vérifier qu'ils répondent et les synchroniser avec Radarr, Sonarr et Chaptarr.",
+  9: "Configurer Radarr, Sonarr et Chaptarr : dossiers racine, client Torrent Blackhole, profils de qualité, versions françaises, Plex.",
+  10: "Brancher Download Station sur le flux RSS de DebridStation pour télécharger automatiquement les fichiers d'AllDebrid sur le NAS.",
+  11: "Le premier test complet : de la recherche dans Radarr, Sonarr ou Chaptarr jusqu'à l'import dans la médiathèque Plex.",
+};
+
 // ------------------------------------------------------------------ Les pages
 
 const PAGES = [
@@ -251,8 +275,38 @@ const MENU = [
   ["faq", "faq.html", "FAQ"],
 ];
 
-function gabarit({ titre, description, menu = "", corps, adapter = false }) {
-  const titrePage = titre ? `${titre} · DebridStation` : "DebridStation : les *arr, AllDebrid et Plex, sans client BitTorrent";
+// Données structurées (schema.org), dans une balise JSON-LD
+const jsonLd = (donnees) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...donnees }).replace(/</g, "\\u003c")}</script>`;
+
+function donneesStructurees(fichier, description, corps) {
+  const blocs = [{ "@type": "WebSite", name: NOM, url: `${SITE}/`, description: DESCRIPTION_SITE, inLanguage: "fr-FR" }];
+  if (fichier === "index.html") {
+    blocs.push({
+      "@type": "SoftwareApplication", name: NOM, description, url: `${SITE}/`,
+      applicationCategory: "UtilitiesApplication", operatingSystem: "Linux (Docker)",
+      downloadUrl: GITHUB, isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+      author: { "@type": "Person", name: "DataAIrplane" },
+    });
+  }
+  // Le fil d'Ariane de la page, s'il y en a un
+  const fil = corps.match(/<nav class="fil"[\s\S]*?<\/nav>/)?.[0];
+  if (fil) {
+    const elements = [...fil.matchAll(/<li>(?:<a href="([^"]+)">|<span[^>]*>)([\s\S]*?)<\/(?:a|span)><\/li>/g)];
+    blocs.push({
+      "@type": "BreadcrumbList",
+      itemListElement: elements.map(([, href, texte], i) => ({
+        "@type": "ListItem", position: i + 1, name: texte.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&"),
+        item: adresse(href ?? fichier),
+      })),
+    });
+  }
+  return blocs.map(jsonLd).join("\n  ");
+}
+
+function gabarit({ fichier, titre, description, menu = "", corps, adapter = false, indexable = true }) {
+  const titrePage = titre ? `${titre} · DebridStation` : "DebridStation : les *arr avec AllDebrid et Download Station";
+  const url = adresse(fichier);
   return `<!doctype html>
 <html lang="fr">
 <head>
@@ -260,9 +314,24 @@ function gabarit({ titre, description, menu = "", corps, adapter = false }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${echapper(titrePage)}</title>
   <meta name="description" content="${echapper(description)}">
+  ${indexable ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content="noindex">'}
   <meta name="theme-color" content="#080d1a">
   <link rel="icon" href="images/icone.svg" type="image/svg+xml">
+  <link rel="icon" href="/icone-96.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${NOM}">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="${echapper(titrePage)}">
+  <meta property="og:description" content="${echapper(description)}">
+  ${indexable ? `<meta property="og:url" content="${url}">` : ""}
+  <meta property="og:image" content="${SITE}/partage.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${NOM} : les *arr, AllDebrid, Download Station et Plex">
+  <meta name="twitter:card" content="summary_large_image">
+  ${indexable ? donneesStructurees(fichier, description, corps) : ""}
 </head>
 <body${adapter ? ' data-adapter=""' : ""}>
 ${SYMBOLES}
@@ -304,6 +373,7 @@ ${corps}
       <a href="faq.html">FAQ</a>
       <a href="legalite.html">Légalité</a>
       <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Confidentialité</a>
       <a href="${GITHUB}">GitHub</a>
     </nav>
   </div>
@@ -425,8 +495,9 @@ const pages = []; // { fichier, html }, pour réécrire ensuite les liens entre 
 pages.push({
   fichier: "index.html",
   html: gabarit({
+    fichier: "index.html",
     titre: "",
-    description: "Radarr, Sonarr et Chaptarr cherchent, AllDebrid télécharge, Download Station rapatrie sur le NAS : une médiathèque Plex qui se remplit toute seule, sans client BitTorrent. Guide complet et gratuit.",
+    description: "Radarr, Sonarr et Chaptarr cherchent, AllDebrid télécharge, Download Station rapatrie sur le NAS : votre médiathèque Plex se remplit toute seule.",
     corps: lire(join(sources, "accueil.html")),
   }),
 });
@@ -435,7 +506,7 @@ for (const p of PAGES) {
   pages.push({ fichier: p.fichier, html: gabarit({ ...p, corps: pageTexte({ ...p, contenu: p.contenu() }), adapter: true }) });
 }
 
-for (const p of ["faq", "mentions-legales"]) {
+for (const p of ["faq", "mentions-legales", "confidentialite"]) {
   const md = lire(join(sources, `${p}.md`));
   const [, titre] = md.match(/^#\s+(.*)$/m);
   const [, description] = md.match(/^<!--\s*description:\s*(.*?)\s*-->$/m);
@@ -443,7 +514,7 @@ for (const p of ["faq", "mentions-legales"]) {
   const [chapeau, ...corps] = reste.trim().split(/\n\n/);
   pages.push({
     fichier: `${p}.html`,
-    html: gabarit({ titre, description, menu: p === "faq" ? "faq" : "", adapter: true,
+    html: gabarit({ fichier: `${p}.html`, titre, description, menu: p === "faq" ? "faq" : "", adapter: true,
       corps: pageTexte({ titre, surtitre: p === "faq" ? "Aide" : "Informations", chapeau: enLigne(chapeau),
         contenu: p === "faq" ? voletsFaq(corps.join("\n\n")) : convertir(corps.join("\n\n")) }) }),
   });
@@ -451,16 +522,31 @@ for (const p of ["faq", "mentions-legales"]) {
 
 pages.push({
   fichier: "installation.html",
-  html: gabarit({ titre: "Installation", menu: "installation", corps: pageInstallation(),
+  html: gabarit({ fichier: "installation.html", titre: "Installation", menu: "installation", corps: pageInstallation(),
     description: "Installer DebridStation, les *arr et Download Station en onze étapes : ce qu'il vous faut avant de commencer." }),
 });
 for (const e of ETAPES) {
   pages.push({
     fichier: e.fichier,
-    html: gabarit({ titre: `Étape ${e.numero} · ${sansMarkdown(e.nom)}`, menu: "installation", corps: pageEtape(e), adapter: true,
-      description: `Installation de DebridStation, étape ${e.numero} sur ${ETAPES.length} : ${sansMarkdown(e.nom)}.` }),
+    html: gabarit({ fichier: e.fichier, titre: `Étape ${e.numero} · ${sansMarkdown(e.nom)}`, menu: "installation", corps: pageEtape(e), adapter: true,
+      description: DESCRIPTIONS_ETAPES[e.numero] ?? `Installation de DebridStation, étape ${e.numero} sur ${ETAPES.length} : ${sansMarkdown(e.nom)}.` }),
   });
 }
+
+// Toute adresse inconnue : Vercel sert 404.html (hors du plan du site, non indexée)
+pages.push({
+  fichier: "404.html",
+  html: gabarit({ fichier: "404.html", titre: "Page introuvable", indexable: false,
+    description: "Cette page n'existe pas, ou plus.",
+    corps: `<div class="conteneur doc"><article class="contenu">
+    <header class="tete-page">
+      <p class="surtitre">Erreur 404</p>
+      <h1>Cette page n'existe pas</h1>
+      <p class="chapeau">Le lien est peut-être ancien, ou l'adresse mal tapée. Le guide reprend depuis l'accueil, ou directement à l'installation.</p>
+    </header>
+    <div class="boutons"><a class="bouton principal" href="index.html">Retour à l'accueil</a><a class="bouton secondaire" href="installation.html">L'installation</a></div>
+  </article></div>` }),
+});
 
 // Les liens « #ancre » du guide pointent maintenant vers la page qui porte cette ancre
 const ancres = new Map();
@@ -477,7 +563,6 @@ for (const page of pages) {
     liensCasses++;
     return tout;
   });
-  writeFileSync(join(sortie, page.fichier), page.html);
 }
 
 // Le style, le script, les images
@@ -486,5 +571,42 @@ copyFileSync(join(sources, "site.js"), join(sortie, "site.js"));
 copyFileSync(join(sources, "icone.svg"), join(sortie, "images", "icone.svg"));
 for (const f of readdirSync(join(dossier, "images"))) if (f.endsWith(".svg")) copyFileSync(join(dossier, "images", f), join(sortie, "images", f));
 for (const f of readdirSync(join(dossier, "images", "logos"))) if (/\.(svg|png)$/.test(f)) copyFileSync(join(dossier, "images", "logos", f), join(sortie, "images", "logos", f));
+// À la racine, sous une adresse fixe : l'image de partage et les icônes, que d'autres sites viennent chercher
+for (const f of ["partage.png", "icone-96.png", "apple-touch-icon.png", "favicon.ico"]) {
+  if (existsSync(join(sources, f))) copyFileSync(join(sources, f), join(sortie, f));
+  else console.warn(`  absent de source/ : ${f}`);
+}
+
+// Adresses absolues depuis la racine : la page 404 est servie sous n'importe quelle adresse.
+// Les pages perdent « .html » ; le style, le script et les images prennent une empreinte de leur
+// contenu (?v=…), pour que les navigateurs les gardent un an sans jamais servir une vieille version.
+const empreintes = new Map();
+const empreinte = (chemin) => {
+  if (!empreintes.has(chemin)) {
+    const f = join(sortie, chemin);
+    empreintes.set(chemin, existsSync(f) ? createHash("sha256").update(readFileSync(f)).digest("hex").slice(0, 10) : null);
+  }
+  return empreintes.get(chemin);
+};
+for (const page of pages) {
+  page.html = page.html
+    .replace(/(href|src)="(style\.css|site\.js|images\/[^"?#]+)"/g, (tout, attribut, chemin) => {
+      const v = empreinte(chemin);
+      if (!v) { console.warn(`  fichier absent dans ${page.fichier} : ${chemin}`); return tout; }
+      return `${attribut}="/${chemin}?v=${v}"`;
+    })
+    .replace(/href="index\.html(#[^"]*)?"/g, (_, a = "") => `href="/${a}"`)
+    .replace(/href="([a-z0-9-]+)\.html(#[^"]*)?"/g, (_, nom, a = "") => `href="/${nom}${a}"`);
+  writeFileSync(join(sortie, page.fichier), page.html);
+}
+
+// Le plan du site et robots.txt
+const indexables = pages.filter((p) => p.fichier !== "404.html");
+writeFileSync(join(sortie, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${indexables.map((p) => `  <url><loc>${adresse(p.fichier)}</loc></url>`).join("\n")}
+</urlset>
+`);
+writeFileSync(join(sortie, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 console.log(`${pages.length} pages construites dans public/${liensCasses ? ` (${liensCasses} lien(s) cassé(s))` : ""}`);

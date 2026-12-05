@@ -24,7 +24,7 @@ Le code source du site et du logiciel est hébergé sur GitHub.
 
 ## Données personnelles
 
-Ce site ne dépose aucun cookie, ne mesure pas l'audience et ne charge rien depuis d'autres sites. Les adresses que vous saisissez dans le guide pour adapter les commandes, et la progression de votre installation, restent dans votre navigateur : elles ne sont jamais envoyées.
+Ce site ne dépose aucun cookie, ne mesure pas l'audience et ne charge rien depuis d'autres sites. Le détail, dont ce que journalise l'hébergeur, est sur la page [Confidentialité](confidentialite.html).
 
 ## Nature du site et marques
 
