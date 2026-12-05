@@ -39,11 +39,12 @@
       <path d="M14.5 29.5a6 6 0 0 1 .4-11.9A8.2 8.2 0 0 1 30.6 16a6.6 6.6 0 0 1 .4 13.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
       <path d="M22 20.5v13m-4.6-4.6L22 33.5l4.6-4.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
+    <linearGradient id="g-ambre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#d97706"/></linearGradient>
     <symbol id="i-debridstation" viewBox="0 0 44 44">
-      <rect width="44" height="44" rx="11" fill="url(#g-vert)"/>
-      <path d="M15 11v8a7 7 0 0 0 14 0v-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-      <path d="M12.5 11h5M26.5 11h5" stroke="#064e3b" stroke-width="3" stroke-linecap="round"/>
-      <path d="M22 26v9m-4-4 4 4 4-4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect width="44" height="44" rx="11" fill="url(#g-ambre)"/>
+      <path d="M15 11v8a7 7 0 0 0 14 0v-8" fill="none" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/>
+      <path d="M12.5 11h5M26.5 11h5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <path d="M22 26v9m-4-4 4 4 4-4" fill="none" stroke="#1c1917" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
     <symbol id="i-rss" viewBox="0 0 44 44">
       <rect width="44" height="44" rx="11" fill="url(#g-orange)"/>
