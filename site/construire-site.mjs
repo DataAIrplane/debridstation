@@ -370,7 +370,7 @@ ${corps}
 
 <footer class="pied">
   <div class="conteneur">
-    <p>DebridStation est un projet libre et indépendant, sans lien avec AllDebrid, Synology, Plex ni les projets *arr. Les logos restent la propriété de leurs détenteurs.</p>
+    <p>DebridStation est un projet gratuit et indépendant, sans lien avec AllDebrid, Synology, Plex ni les projets *arr. Les logos restent la propriété de leurs détenteurs.</p>
     <nav aria-label="Pied de page">
       <a href="faq.html">FAQ</a>
       <a href="legalite.html">Légalité</a>
