@@ -110,3 +110,7 @@ La construction s'arrête si un test échoue.
 - Les *arr ne voient pas la progression d'un téléchargement : seulement son arrivée dans le Watch Folder, ou son échec quand DebridStation l'abandonne.
 - Un torrent déposé à la main n'a pas d'*arr à prévenir : s'il est abandonné, seule la page d'état le signale.
 - Tous les fichiers du torrent sont publiés, y compris `.nfo` et extraits : les *arr les ignorent à l'import.
+
+## Licence
+
+© 2026 DataAIrplane. DebridStation est publié sous la [licence PolyForm Strict 1.0.0](LICENSE) : vous pouvez l'installer et l'utiliser gratuitement, pour un usage personnel et non commercial. Le code est consultable, mais le copier, le modifier ou le redistribuer demande l'accord de l'auteur.

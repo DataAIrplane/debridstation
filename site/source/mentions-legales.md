@@ -28,11 +28,15 @@ Ce site ne dépose aucun cookie, ne mesure pas l'audience et ne charge rien depu
 
 ## Nature du site et marques
 
-DebridStation est un logiciel libre et gratuit, et ce site en est le guide d'installation. Il ne vend rien et ne fournit aucun contenu à télécharger. Il est indépendant et n'a aucun lien avec AllDebrid, Synology, Plex, ni les projets Radarr, Sonarr, Prowlarr et Chaptarr : il n'est ni édité, ni approuvé, ni sponsorisé par eux.
+DebridStation est un logiciel gratuit, et ce site en est le guide d'installation. Le site ne vend rien et ne fournit aucun contenu à télécharger. Il est indépendant et n'a aucun lien avec AllDebrid, Synology, Plex, ni les projets Radarr, Sonarr, Prowlarr et Chaptarr : il n'est ni édité, ni approuvé, ni sponsorisé par eux.
 
 AllDebrid, Synology, Download Station, Plex, nzb360 et les noms des \*arr sont des marques de leurs titulaires respectifs. Ils sont cités uniquement pour décrire l'installation.
 
 Les logos des schémas viennent de la collection dashboard-icons et restent la propriété de leurs détenteurs respectifs : Synology, Plex, Canonical, Docker, et les projets Prowlarr, Radarr, Sonarr, Chaptarr et SQLite. AllDebrid et DebridStation sont représentés par des pictogrammes dessinés pour ce site. Les écrans de Plex, du téléphone, du calendrier et de la page d'état sont des illustrations, pas des captures : les films sont ceux, libres, du Blender Institute, les autres torrents sont des distributions Linux, et les séries et les livres sont imaginaires.
+
+## Licence du logiciel
+
+Le code de DebridStation appartient à son auteur, DataAIrplane. Il est publié sous la [licence PolyForm Strict 1.0.0](https://github.com/DataAIrplane/debridstation/blob/main/LICENSE) : vous pouvez l'installer et l'utiliser gratuitement, pour un usage personnel et non commercial. Son code source est consultable, mais le copier, le modifier ou le redistribuer, même gratuitement, demande l'accord de l'auteur.
 
 ## Responsabilité
 
