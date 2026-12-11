@@ -39,7 +39,7 @@ const TEXTES = {
     partage: "partage.png", altPartage: "DebridStation : les *arr, AllDebrid, Download Station et Plex",
     accueil: "Accueil", filAriane: "Fil d'Ariane", surCettePage: "Sur cette page",
     menuPrincipal: "Menu principal", ouvrirMenu: "Ouvrir le menu", fermerMenu: "Fermer le menu",
-    menu: { comment: "Comment ça marche", installation: "Installation", quotidien: "Au quotidien", depannage: "Dépannage", faq: "FAQ" },
+    menu: { accueil: "Accueil", comment: "Comment ça marche", installation: "Installation", quotidien: "Au quotidien", depannage: "Dépannage", faq: "FAQ" },
     autreLangue: { label: "English version", lang: "en" }, theme: "Changer de thème (clair ou sombre)",
     resultatAttendu: "Résultat attendu", motResultat: "Résultat attendu", motsAttention: "Avant de commencer|Attention",
     copier: "Copier", terminal: "Terminal", texte: "Texte", agrandir: "Agrandir",
@@ -71,7 +71,7 @@ const TEXTES = {
     partage: "partage-en.png", altPartage: "DebridStation: the *arr apps, AllDebrid, Download Station and Plex",
     accueil: "Home", filAriane: "Breadcrumb", surCettePage: "On this page",
     menuPrincipal: "Main menu", ouvrirMenu: "Open the menu", fermerMenu: "Close the menu",
-    menu: { comment: "How it works", installation: "Installation", quotidien: "Day to day", depannage: "Troubleshooting", faq: "FAQ" },
+    menu: { accueil: "Home", comment: "How it works", installation: "Installation", quotidien: "Day to day", depannage: "Troubleshooting", faq: "FAQ" },
     autreLangue: { label: "Version française", lang: "fr" }, theme: "Switch theme (light or dark)",
     resultatAttendu: "Expected result", motResultat: "Expected result", motsAttention: "Before you start|Warning",
     copier: "Copy", terminal: "Terminal", texte: "Text", agrandir: "Enlarge",
@@ -498,7 +498,7 @@ ${SYMBOLES}
   <div class="conteneur">
     <a class="marque" href="index.html"><svg aria-hidden="true"><use href="#i-debridstation"/></svg>DebridStation</a>
     <nav class="menu" id="menu" aria-label="${T.menuPrincipal}">
-${Object.entries(T.menu).map(([c, nom]) => `      <a href="${{ comment: PAGES[0][T.lang].fichier, installation: "installation.html", quotidien: PAGES[2][T.lang].fichier, depannage: PAGES[3][T.lang].fichier, faq: "faq.html" }[c]}"${c === menu ? ' aria-current="page"' : ""}>${nom}</a>`).join("\n")}
+${Object.entries(T.menu).map(([c, nom]) => `      <a href="${{ accueil: "index.html", comment: PAGES[0][T.lang].fichier, installation: "installation.html", quotidien: PAGES[2][T.lang].fichier, depannage: PAGES[3][T.lang].fichier, faq: "faq.html" }[c]}"${c === menu ? ' aria-current="page"' : ""}>${nom}</a>`).join("\n")}
       <a class="github" href="${GITHUB}"><svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a>
     </nav>
     <div class="actions">
@@ -678,7 +678,7 @@ for (const langue of LANGUES) {
   const dossierSource = langue === "fr" ? sources : join(sources, "en");
   const ajouter = (fichier, cle, options) => pages.push({ fichier: chemin(langue, fichier), langue, cle, html: gabarit({ fichier: chemin(langue, fichier), cle, ...options }) });
 
-  ajouter("index.html", "accueil", { titre: "", description: T.descriptionAccueil, corps: lire(join(dossierSource, "accueil.html")) });
+  ajouter("index.html", "accueil", { titre: "", menu: "accueil", description: T.descriptionAccueil, corps: lire(join(dossierSource, "accueil.html")) });
 
   for (const p of PAGES) {
     const t = p[langue];

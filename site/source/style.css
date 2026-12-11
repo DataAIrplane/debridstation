@@ -110,7 +110,7 @@ h1, h2, .titre-bd { font-family: var(--titre); font-weight: 400; letter-spacing:
 .marque:hover { color: var(--fort); }
 .marque svg { width: 36px; height: 36px; flex: none; border-radius: 10px; border: var(--trait-fin); box-shadow: 2px 2px 0 var(--encre); }
 .menu { display: flex; gap: 2px; margin-left: auto; align-items: center; }
-.menu a { color: var(--texte); text-decoration: none; font-size: 15px; font-weight: 700; padding: 8px 11px; border-radius: 6px; border: 2px solid transparent; }
+.menu a { color: var(--texte); text-decoration: none; font-size: 15px; font-weight: 700; white-space: nowrap; padding: 8px 11px; border-radius: 6px; border: 2px solid transparent; }
 .menu a:hover { color: var(--fort); border-color: var(--encre); }
 .menu a[aria-current="page"] { color: var(--encre); background: var(--moutarde); border-color: var(--encre); }
 .menu .github { display: flex; align-items: center; gap: 8px; border-color: var(--encre); margin-left: 6px; }
@@ -135,11 +135,12 @@ h1, h2, .titre-bd { font-family: var(--titre); font-weight: 400; letter-spacing:
 }
 .bouton-menu { display: none; }
 
-@media (max-width: 960px) {
+/* Le menu et ses six onglets tiennent sur une ligne au-delà de 1080 px ; en dessous, il se replie derrière le bouton */
+@media (max-width: 1180px) {
   .barre .conteneur { gap: 10px; }
   .menu .github span { display: none; }
 }
-@media (max-width: 860px) {
+@media (max-width: 1080px) {
   .bouton-menu {
     display: flex; align-items: center; justify-content: center;
     width: 42px; height: 42px; border-radius: 8px; border: var(--trait-fin);
