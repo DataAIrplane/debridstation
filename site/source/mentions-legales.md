@@ -24,7 +24,7 @@ Le code source du site et du logiciel est hébergé sur GitHub.
 
 ## Données personnelles
 
-Ce site ne dépose aucun cookie, ne mesure pas l'audience et ne charge rien depuis d'autres sites. Le détail, dont ce que journalise l'hébergeur, est sur la page [Confidentialité](confidentialite.html).
+Ce site ne dépose aucun cookie et ne charge rien depuis d'autres sites. Il mesure son audience de façon anonyme avec Vercel Web Analytics, sans rien enregistrer sur votre appareil. Le détail, dont ce que journalise l'hébergeur, est sur la page [Confidentialité](confidentialite.html).
 
 ## Nature du site et marques
 
@@ -33,6 +33,8 @@ DebridStation est un logiciel gratuit, et ce site en est le guide d'installation
 AllDebrid, Synology, Download Station, Plex, nzb360 et les noms des \*arr sont des marques de leurs titulaires respectifs. Ils sont cités uniquement pour décrire l'installation.
 
 Les logos des schémas viennent de la collection dashboard-icons et restent la propriété de leurs détenteurs respectifs : Synology, Plex, Canonical, Docker, et les projets Prowlarr, Radarr, Sonarr, Chaptarr et SQLite. AllDebrid et DebridStation sont représentés par des pictogrammes dessinés pour ce site. Les écrans de Plex, du téléphone, du calendrier et de la page d'état sont des illustrations, pas des captures : les films sont ceux, libres, du Blender Institute, les autres torrents sont des distributions Linux, et les séries et les livres sont imaginaires.
+
+Les titres utilisent la police Bangers (© The Bangers Project Authors), publiée sous la [licence SIL Open Font License 1.1](/polices/OFL.txt) et servie depuis ce site.
 
 ## Licence du logiciel
 

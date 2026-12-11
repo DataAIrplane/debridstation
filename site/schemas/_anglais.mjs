@@ -1,0 +1,117 @@
+// Les textes des schémas en anglais, pour images/en/ (voir construire-schemas.mjs).
+// Chaque paire remplace un texte entier : le contenu d'une balise ou la valeur d'un attribut.
+// Tout texte ajouté ou changé dans un schéma l'est aussi ici.
+
+// Remplacements par motif, appliqués d'abord
+export const MOTIFS = [
+  [/Saison (\d+) · Épisode (\d+)/g, "Season $1 · Episode $2"],
+  [/(S\d\d) · É(\d\d)/g, "$1 · E$2"],
+];
+
+// Communs à tous les schémas, sauf page-etat (une capture de la vraie page, en français)
+export const COMMUN = [
+  // Les séries et les livres imaginaires
+  ["Orbite Basse", "Low Orbit"], ["Café Minuit", "Midnight Café"], ["Dernière Escale", "Last Stop"],
+  ["Le Phare", "The Lighthouse"], ["Les Cartographes", "The Cartographers"], ["Nuit Polaire", "Polar Night"],
+  ["L'Atlas des vents", "The Atlas of Winds"],
+  ["films", "movies"], ["film", "movie"], ["séries", "series"], ["livres", "books"], ["livre", "book"],
+  ["NOUVEAU", "NEW"], ["flux RSS", "RSS feed"],
+];
+
+export const PAR_SCHEMA = {
+  "architecture.svg": [
+    ["Un NAS, une VM, zéro client BitTorrent", "One NAS, one VM, no BitTorrent client"],
+    ["Les *arr cherchent, AllDebrid télécharge, Download Station rapatrie les fichiers sur le NAS.", "The *arr apps search, AllDebrid downloads, Download Station brings the files home to the NAS."],
+    ["NAS SYNOLOGY · DSM 7", "SYNOLOGY NAS · DSM 7"], ["APPLICATIONS DSM", "DSM APPLICATIONS"],
+    ["DOSSIERS PARTAGÉS", "SHARED FOLDERS"], ["VM UBUNTU SERVER 26.04", "UBUNTU SERVER 26.04 VM"],
+    ["SERVICES SYSTEMD", "SYSTEMD SERVICES"],
+    ["Radarr, Sonarr et Chaptarr déposent les .torrent dans DebridStation/Torrents,", "Radarr, Sonarr and Chaptarr drop the .torrent files into DebridStation/Torrents,"],
+    ["puis importent dans Multimedia ce que Download Station a rapatrié dans DebridStation/Downloaded.", "then import into Multimedia what Download Station brought home to DebridStation/Downloaded."],
+    ["liens directs", "direct links"], ["recherche", "search"], ["envoie les torrents", "sends the torrents"],
+    ["Architecture : un NAS Synology héberge Download Station, Plex et une VM Ubuntu où tournent Prowlarr, Radarr, Sonarr, Chaptarr et DebridStation, reliés aux indexeurs et à AllDebrid",
+      "Architecture: a Synology NAS hosts Download Station, Plex and an Ubuntu VM running Prowlarr, Radarr, Sonarr, Chaptarr and DebridStation, connected to the indexers and to AllDebrid"],
+    ["Indexeurs", "Indexers"], ["où chercher les torrents", "where to look for torrents"],
+    ["télécharge sur ses serveurs", "downloads on its servers"], ["Box", "Router"],
+    ["lit le flux RSS, télécharge les liens", "reads the RSS feed, downloads the links"],
+    ["facultatif · affiche films et séries", "optional · shows movies and series"],
+    ["héberge la VM Ubuntu", "hosts the Ubuntu VM"], ["indexeurs", "indexers"],
+    ["état, flux RSS", "status, RSS feed"], ["la base", "the database"], ["Montages NFS", "NFS mounts"],
+    ["/mnt/nas/Multimedia  ·  /mnt/nas/DebridStation : les dossiers du NAS, vus par la VM", "/mnt/nas/Multimedia  ·  /mnt/nas/DebridStation: the NAS folders, as seen by the VM"],
+  ],
+  "banniere.svg": [
+    ["Vous choisissez. Le reste arrive", "You choose. The rest arrives"], ["tout seul dans Plex", "in Plex on its own"],
+    ["Radarr, Sonarr et Chaptarr cherchent, AllDebrid télécharge, le NAS rapatrie. Films et séries s'affichent dans Plex, les livres rejoignent leur dossier.",
+      "Radarr, Sonarr and Chaptarr search, AllDebrid downloads, the NAS brings it home. Movies and series show up in Plex, books go to their folder."],
+    ["Ajouter un film", "Add a movie"], ["Français", "English"], ["+ Ajouter", "+ Add"], ["depuis le canapé", "from the couch"],
+    ["Ajoutés récemment", "Recently added"],
+    ["Vous ajoutez un film depuis votre téléphone ; Radarr le cherche, AllDebrid le télécharge, DebridStation et Download Station le rapatrient, et il apparaît dans Plex",
+      "You add a movie from your phone; Radarr searches for it, AllDebrid downloads it, DebridStation and Download Station bring it home, and it appears in Plex"],
+  ],
+  "calendrier.svg": [
+    ["Le calendrier : ce qui sort, et ce qui arrivera tout seul", "The calendar: what is out, and what will arrive on its own"],
+    ["Une semaine dans le calendrier des *arr (exemple imaginaire). Ce qui est surveillé se télécharge dès sa sortie.", "A week in the *arr calendar (made-up example). Whatever is monitored downloads as soon as it is out."],
+    ["Lundi", "Monday"], ["Mardi", "Tuesday"], ["Mercredi", "Wednesday"], ["Jeudi", "Thursday"], ["Vendredi", "Friday"],
+    ["Samedi", "Saturday"], ["Dimanche", "Sunday"], ["AUJOURD'HUI", "TODAY"],
+    ["✔ téléchargé", "✔ downloaded"], ["en route…", "on its way…"], ["livre audio", "audiobook"], ["● surveillé", "● monitored"],
+    ["livres et livres audio", "books and audiobooks"], ["déjà dans la médiathèque", "already in the library"],
+    ["téléchargé dès sa sortie", "downloaded as soon as it is out"],
+    ["Une semaine dans le calendrier des *arr : les épisodes, films et livres sortis sont téléchargés, ceux à venir sont surveillés et se téléchargeront dès leur sortie",
+      "A week in the *arr calendar: released episodes, movies and books are downloaded, upcoming ones are monitored and will download as soon as they are out"],
+  ],
+  "etats.svg": [
+    ["Les états d'un torrent", "The states of a torrent"],
+    ["Ce qu'affiche la page d'état de DebridStation, et ce qui fait passer d'un état à l'autre.", "What the DebridStation status page shows (in French), and what moves a torrent from one state to the next."],
+    ["envoyé", "sent"], ["à AllDebrid", "to AllDebrid"], ["prêt", "ready"], ["liens publiés", "links published"],
+    ["2 jours après", "2 days later"], ["retiré d'AllDebrid", "removed from AllDebrid"], ["AllDebrid refuse", "AllDebrid refuses"],
+    ["jamais renvoyé", "never resent"], ["erreur AllDebrid", "AllDebrid error"], ["relancé", "retried"],
+    ["à chaque passage", "on every pass"], ["1 jour après", "1 day after"], ["la 1re erreur", "the 1st error"],
+    ["Supprimé d'AllDebrid.", "Deleted from AllDebrid."], ["Radarr, Sonarr ou Chaptarr", "Radarr, Sonarr or Chaptarr"],
+    ["le marque en échec et cherche", "marks it as failed and searches for"], ["une autre version tout seul.", "another release on its own."],
+    ["Terminé, Refusé et Abandonné restent affichés 7 jours (", "Done, Rejected and Abandoned stay listed for 7 days ("],
+    ["), puis sont effacés de la base. Le bouton « Supprimer » retire un torrent à tout moment.", "), then are erased from the database. The “Supprimer” (delete) button removes a torrent at any time."],
+    ["Les états d'un torrent dans DebridStation : reçu, sur AllDebrid, dans le flux RSS, terminé, avec les cas de refus, d'erreur et d'abandon",
+      "The states of a torrent in DebridStation: received, on AllDebrid, in the RSS feed, done, with the rejected, error and abandoned cases"],
+    ["Reçu", "Received"], ["déposé par un *arr", "dropped by an *arr"], ["Sur AllDebrid", "On AllDebrid"],
+    ["en téléchargement", "downloading"], ["Dans le flux RSS", "In the RSS feed"], ["Terminé", "Done"], ["historique", "history"],
+    ["Refusé", "Rejected"], ["fichier invalide", "invalid file"], ["En erreur", "Error"], ["aucune source…", "no source…"],
+    ["Abandonné", "Abandoned"], ["l'*arr est prévenu", "the *arr is told"],
+  ],
+  "page-etat.svg": [
+    ["La page d'état de DebridStation : les compteurs par état, l'adresse du flux RSS, la liste des torrents et le détail du dernier passage",
+      "The DebridStation status page, in French: counters per state, the RSS feed address, the torrent list and the details of the last pass"],
+  ],
+  "parcours.svg": [
+    ["Le parcours d'un téléchargement, de la recherche à la médiathèque", "The path of a download, from search to library"],
+    ["Radarr pour les films, Sonarr pour les séries, Chaptarr pour les livres : le même chemin pour les trois. Vous ne faites que l'étape 1.",
+      "Radarr for movies, Sonarr for series, Chaptarr for books: the same path for all three. You only do step 1."],
+    ["L'*arr cherche", "*arr searches"], ["Radarr, Sonarr ou Chaptarr interroge", "Radarr, Sonarr or Chaptarr queries"],
+    ["les indexeurs par Prowlarr, et choisit", "the indexers through Prowlarr, and picks"],
+    ["la meilleure version selon vos profils.", "the best release for your profiles."],
+    ["Il dépose le fichier", "It drops the file"], ["Client « Torrent Blackhole » : le .torrent", "“Torrent Blackhole” client: the .torrent"],
+    ["(ou le .magnet) atterrit dans", "(or the .magnet) lands in"],
+    ["Au passage suivant (5 min au plus),", "On the next pass (5 min at most),"],
+    ["il le retire du dossier et l'envoie", "it takes it out of the folder and sends it"],
+    ["à AllDebrid par son API.", "to AllDebrid through its API."], ["AllDebrid télécharge", "AllDebrid downloads"],
+    ["Sur ses serveurs, en quelques secondes", "On its servers, in a few seconds"],
+    ["s'il est déjà en cache. Rien ne passe", "if it is already cached. Nothing goes"], ["par votre connexion.", "through your connection."],
+    ["Les liens sont publiés", "The links are published"], ["DebridStation ajoute les liens directs", "DebridStation adds the direct links"],
+    ["à son flux RSS, pour 2 jours :", "to its RSS feed, for 2 days:"],
+    ["Il lit le flux et rapatrie les fichiers", "It reads the feed and brings the files"],
+    ["en direct sur le NAS, dans", "straight to the NAS, into"], ["L'*arr importe", "The *arr imports"],
+    ["Il renomme le fichier et le range dans son dossier de", "It renames the file and files it in its folder in"],
+    [". Plex affiche les films et les séries.", ". Plex shows the movies and series."],
+    ["de quelques secondes à quelques heures", "from a few seconds to a few hours"],
+    ["dès que le fichier est arrivé", "as soon as the file has arrived"],
+    ["Le parcours d'un film en sept étapes : Radarr trouve une release, la dépose, DebridStation l'envoie à AllDebrid, qui la télécharge, les liens sont publiés dans le flux RSS, Download Station les rapatrie, Radarr importe le film",
+      "A movie's path in seven steps: Radarr finds a release and drops it, DebridStation sends it to AllDebrid, which downloads it, the links are published in the RSS feed, Download Station brings them home, Radarr imports the movie"],
+  ],
+  "plex-matin.svg": [
+    ["Le soir, j'ouvre Plex : tout est déjà là", "In the evening I open Plex: everything is already there"],
+    ["Illustration avec des films libres du Blender Institute. Les séries sont imaginaires.", "Illustration with the Blender Institute's open movies. The series are made up."],
+    ["Accueil", "Home"], ["Films", "Movies"], ["Séries", "TV Shows"], ["pas encore vu", "unwatched"], ["en cours", "in progress"],
+    ["Films ajoutés récemment", "Recently Added Movies"], ["Nouveaux épisodes", "New Episodes"], ["NOUVELLE SÉRIE", "NEW SHOW"],
+    ["Reprendre · Season 2 · Episode 5", "Resume · Season 2 · Episode 5"],
+    ["Illustration de la page d'accueil de Plex : films ajoutés récemment et nouveaux épisodes de séries, avec ce qui n'a pas encore été vu et ce qui est en cours",
+      "Illustration of the Plex home page: recently added movies and new episodes, with what is unwatched and what is in progress"],
+  ],
+};

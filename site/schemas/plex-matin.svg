@@ -35,7 +35,7 @@
     .an { font-size: 11.5px; fill: #8b97ab; }
     .lt { font-size: 11.5px; font-weight: 700; fill: #ffffff; }
     .la { font-size: 10.5px; fill: #ffffff; opacity: .8; }
-    .badge { font-size: 9px; font-weight: 800; fill: #0b1222; letter-spacing: .04em; }
+    .badge { font-size: 9px; font-weight: 800; fill: #18242c; letter-spacing: .04em; }
     .leg { font-size: 12.5px; fill: #94a3b8; }
   </style>
 
@@ -45,7 +45,7 @@
   <text x="40" y="56" class="titre">Le soir, j'ouvre Plex : tout est déjà là</text>
   <text x="40" y="84" class="soustitre">Illustration avec des films libres du Blender Institute. Les séries sont imaginaires.</text>
 
-  <g filter="url(#ombre)"><rect x="40" y="104" width="1120" height="552" rx="16" fill="#0b1222" stroke="#94a3b8" stroke-opacity=".45" stroke-width="2"/></g>
+  <g filter="url(#ombre)"><rect x="40" y="104" width="1120" height="552" rx="16" fill="#18242c" stroke="#94a3b8" stroke-opacity=".45" stroke-width="2"/></g>
   <rect x="56" y="120" width="1088" height="520" rx="8" fill="url(#ecran)"/>
 
   <!-- Barre du haut -->

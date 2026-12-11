@@ -1,19 +1,22 @@
 # Confidentialité
 
-<!-- description: Ce que le site DebridStation enregistre (rien), ce que son hébergeur journalise, et pourquoi il n'a pas de bandeau de cookies. -->
+<!-- description: Ce que le site DebridStation mesure (très peu), ce que son hébergeur journalise, et pourquoi il n'a pas de bandeau de cookies. -->
 
 En une phrase : ce site ne vous suit pas, ne vous profile pas, et ne sait pas qui vous êtes.
 
-## Aucun cookie, aucune mesure d'audience
+## Aucun cookie, une mesure d'audience anonyme
 
-Ce site ne dépose aucun cookie, ne mesure pas l'audience et n'affiche aucune publicité. C'est pour cela qu'il n'a pas de bandeau de consentement.
+Ce site n'utilise aucun cookie, ni pour mesurer l'audience, ni pour la publicité ou le traçage, et n'affiche aucune publicité. C'est pour cela qu'il n'a pas de bandeau de consentement.
 
-Votre navigateur ne contacte que le site lui-même : il ne charge ni police, ni script, ni image depuis d'autres sites.
+Pour savoir combien de personnes le consultent, il utilise la mesure d'audience de son hébergeur, Vercel Web Analytics : pages vues, pays, type d'appareil. Rien n'est enregistré sur votre appareil, et le site ne sait pas qui vous êtes.
+
+Votre navigateur ne contacte que le site lui-même : la police et la mesure d'audience sont servies depuis le site, sans appel à Google Fonts ni à un autre site. Google Search Console, utilisé pour suivre le référencement, ne fournit que des statistiques de recherche globales et n'ajoute rien aux pages que vous visitez.
 
 ## Ce qui reste dans votre navigateur
 
-Deux choses sont mémorisées dans votre navigateur, par le `localStorage`, qui n'est pas un cookie :
+Trois choses sont mémorisées dans votre navigateur, par le `localStorage`, qui n'est pas un cookie :
 
+- votre préférence d'affichage (thème clair ou sombre) ;
 - les adresses que vous saisissez pour adapter les commandes du guide (celles de votre NAS et de votre VM) ;
 - les étapes de l'installation que vous avez marquées comme terminées.
 
