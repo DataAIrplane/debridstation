@@ -1,31 +1,53 @@
   <!-- Ouverture -->
   <section class="ouverture">
     <div class="conteneur">
-      <div class="puces-chaine" aria-label="La chaîne">
-        <span class="puce">Radarr · Sonarr · Chaptarr</span>
-        <span class="puce orange">AllDebrid</span>
-        <span class="puce vert">Download Station</span>
-        <span class="puce plex">Plex</span>
+      <div>
+        <div class="puces-chaine" aria-label="La chaîne">
+          <span class="puce">Radarr · Sonarr · Chaptarr</span>
+          <span class="puce orange">AllDebrid</span>
+          <span class="puce">Download Station</span>
+          <span class="puce plex">Plex</span>
+        </div>
+        <h1>Votre médiathèque se remplit <span class="degrade">toute seule</span>, sans client BitTorrent</h1>
+        <p class="chapeau">Vous choisissez un film ou une série depuis votre téléphone. <strong>Les *arr le cherchent, AllDebrid le télécharge, votre NAS le rapatrie</strong>, et il vous attend dans Plex, avec son affiche et son résumé.</p>
+        <div class="boutons">
+          <a class="bouton principal" href="installation.html">
+            Suivre l'installation
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="bouton secondaire" href="comment-ca-marche.html">Comment ça marche</a>
+        </div>
+        <div class="reperes">
+          <span>Gratuit, code consultable</span>
+          <span>Aucun port à ouvrir</span>
+          <span>Une après-midi d'installation</span>
+        </div>
       </div>
-      <h1>Votre médiathèque se remplit <span class="degrade">toute seule</span>, sans client BitTorrent.</h1>
-      <p class="chapeau">Vous choisissez un film ou une série depuis votre téléphone. <strong>Les *arr le cherchent, AllDebrid le télécharge, votre NAS le rapatrie</strong>, et il vous attend dans Plex, avec son affiche et son résumé.</p>
-      <div class="boutons">
-        <a class="bouton principal" href="installation.html">
-          Suivre l'installation
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="bouton secondaire" href="comment-ca-marche.html">Comment ça marche</a>
+      <div class="illustration">
+        <svg viewBox="0 0 460 440" role="img" aria-label="Le logo de DebridStation, un aimant, surgit d'une explosion de bande dessinée : « Tout seul ! »">
+          <defs><pattern id="bd-points" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="2.2" fill="#b3471b" opacity=".45"/></pattern></defs>
+          <path d="M230 18 262 112 330 40 322 140 432 104 360 186 452 232 352 254 420 342 316 312 318 424 252 340 196 432 180 330 84 392 128 296 14 288 108 226 28 150 136 160 104 58 190 120Z" fill="#f2b630" stroke="#16130f" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M230 18 262 112 330 40 322 140 432 104 360 186 452 232 352 254 420 342 316 312 318 424 252 340 196 432 180 330 84 392 128 296 14 288 108 226 28 150 136 160 104 58 190 120Z" fill="url(#bd-points)"/>
+          <path d="M118 150 150 128 176 146 204 120 236 140 262 118 294 142 322 126 344 156 336 300 120 300Z" fill="#d62f2a" stroke="#16130f" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M130 160 160 142 330 170 326 290 132 290Z" fill="#16130f" opacity=".18"/>
+          <g transform="translate(150 130) scale(3.6)">
+            <path d="M15 11v8a7 7 0 0 0 14 0v-8" fill="none" stroke="#16130f" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M15 11v8a7 7 0 0 0 14 0v-8" fill="none" stroke="#f2b630" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M12.5 11h5M26.5 11h5" stroke="#16130f" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M12.8 11h4.4M26.8 11h4.4" stroke="#fffaf0" stroke-width="4" stroke-linecap="round"/>
+            <path d="M22 26v9m-4-4 4 4 4-4" fill="none" stroke="#16130f" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <path d="M70 120l30 16M58 200l34 4M400 300l-34-14M396 130l-32 16" stroke="#16130f" stroke-width="5" stroke-linecap="round"/>
+          <g transform="rotate(-6 230 372)" font-family="Bangers, 'Arial Black', Impact, sans-serif" font-size="66" text-anchor="middle" letter-spacing="2">
+            <text x="230" y="394" fill="#16130f" stroke="#16130f" stroke-width="12" stroke-linejoin="round">TOUT SEUL !</text>
+            <text x="230" y="394" fill="#f2b630">TOUT SEUL !</text>
+          </g>
+        </svg>
       </div>
-      <div class="reperes">
-        <span>Gratuit, code consultable</span>
-        <span>Aucun port à ouvrir</span>
-        <span>Une après-midi d'installation</span>
-      </div>
-
-      <figure class="vitrine">
-        <div class="cadre"><img src="images/banniere.svg" width="1200" height="500" alt="Un film ajouté depuis le téléphone : les *arr le cherchent, AllDebrid le télécharge, Download Station le rapatrie, et il apparaît dans Plex"></div>
-      </figure>
     </div>
+    <figure class="vitrine">
+      <div class="cadre"><img src="images/banniere.svg" width="1200" height="500" alt="Un film ajouté depuis le téléphone : les *arr le cherchent, AllDebrid le télécharge, Download Station le rapatrie, et il apparaît dans Plex"></div>
+    </figure>
   </section>
 
   <!-- L'envie de départ -->
@@ -41,7 +63,7 @@
   </section>
 
   <!-- Ce que vous obtenez -->
-  <section class="bloc serre">
+  <section class="bloc teinte">
     <div class="conteneur">
       <p class="surtitre">Ce que vous obtenez</p>
       <h2>Une médiathèque qui vit sans vous</h2>
@@ -117,7 +139,7 @@
   </section>
 
   <!-- Sans client BitTorrent -->
-  <section class="bloc serre">
+  <section class="bloc teinte">
     <div class="conteneur">
       <p class="surtitre">Pourquoi AllDebrid</p>
       <h2>Votre connexion ne rejoint jamais l'essaim</h2>
@@ -176,7 +198,7 @@
   </section>
 
   <!-- Légalité -->
-  <section class="bloc serre">
+  <section class="bloc teinte">
     <div class="conteneur">
       <div class="avertissement">
         <div class="pictogramme p-jaune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></div>

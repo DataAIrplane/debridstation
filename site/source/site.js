@@ -1,5 +1,20 @@
-// Le seul script du site : menu sur téléphone, boutons « Copier », adresses du lecteur et progression.
+// Le script du site : menu sur téléphone, thème, boutons « Copier », adresses du lecteur et progression.
 // Tout ce qui est retenu reste dans le navigateur (localStorage) : rien n'est envoyé.
+
+// Les textes, dans la langue de la page
+const TEXTES = {
+  fr: {
+    copie: "Copié", selectionner: "Sélectionnez le texte", copier: "Copier",
+    vosAdresses: "Les commandes utilisent vos adresses.", exemples: "Les commandes utilisent les adresses d'exemple.",
+    terminee: "✓ Étape terminée (annuler)", marquer: "Marquer cette étape comme terminée",
+  },
+  en: {
+    copie: "Copied", selectionner: "Select the text", copier: "Copy",
+    vosAdresses: "The commands use your addresses.", exemples: "The commands use the example addresses.",
+    terminee: "✓ Step done (undo)", marquer: "Mark this step as done",
+  },
+};
+const T = TEXTES[document.documentElement.lang] || TEXTES.fr;
 
 const memoire = {
   lire(cle, defaut) {
@@ -16,7 +31,17 @@ const menu = document.getElementById("menu");
 boutonMenu?.addEventListener("click", () => {
   const ouvert = menu.classList.toggle("ouvert");
   boutonMenu.setAttribute("aria-expanded", ouvert);
-  boutonMenu.setAttribute("aria-label", ouvert ? "Fermer le menu" : "Ouvrir le menu");
+  boutonMenu.setAttribute("aria-label", ouvert ? boutonMenu.dataset.fermer : boutonMenu.dataset.ouvrir);
+});
+
+// ---------------------------------------------------------------- Thème clair ou sombre
+// Par défaut, celui du système ; un clic l'inverse et le retient (theme.js l'applique avant l'affichage)
+document.querySelector("[data-theme-bouton]")?.addEventListener("click", () => {
+  const racine = document.documentElement;
+  const actuel = racine.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const nouveau = actuel === "dark" ? "light" : "dark";
+  racine.dataset.theme = nouveau;
+  try { localStorage.setItem("debridstation-theme", nouveau); } catch { /* navigation privée */ }
 });
 
 // ---------------------------------------------------------------- Copier une commande
@@ -24,11 +49,11 @@ document.querySelectorAll(".copier").forEach((bouton) => bouton.addEventListener
   const texte = bouton.closest(".code").querySelector("pre").textContent;
   try {
     await navigator.clipboard.writeText(texte);
-    bouton.textContent = "Copié";
+    bouton.textContent = T.copie;
   } catch {
-    bouton.textContent = "Sélectionnez le texte";
+    bouton.textContent = T.selectionner;
   }
-  setTimeout(() => (bouton.textContent = "Copier"), 1600);
+  setTimeout(() => (bouton.textContent = T.copier), 1600);
 }));
 
 // ---------------------------------------------------------------- Vos adresses
@@ -64,7 +89,7 @@ document.querySelectorAll("[data-valeurs]").forEach((formulaire) => {
       if (document.activeElement !== entree) entree.value = v[champ] || "";
     }
     const perso = ipValide(v.nas || "") || ipValide(v.vm || "");
-    etat.textContent = perso ? "Les commandes utilisent vos adresses." : "Les commandes utilisent les adresses d'exemple.";
+    etat.textContent = perso ? T.vosAdresses : T.exemples;
   };
   formulaire.addEventListener("input", () => {
     const v = { nas: formulaire.elements.nas.value.trim(), vm: formulaire.elements.vm.value.trim() };
@@ -88,7 +113,7 @@ function progression() {
   document.querySelectorAll("[data-compte]").forEach((c) => (c.textContent = faites.size ? `${faites.size} / ${total}` : ""));
   document.querySelectorAll("[data-terminer]").forEach((bouton) => {
     const fait = faites.has(Number(bouton.dataset.terminer));
-    bouton.textContent = fait ? "✓ Étape terminée (annuler)" : "Marquer cette étape comme terminée";
+    bouton.textContent = fait ? T.terminee : T.marquer;
     bouton.classList.toggle("faite", fait);
   });
 }

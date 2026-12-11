@@ -14,8 +14,8 @@
     </symbol>
   </defs>
   <style>
-    .grand { font-size: 34px; font-weight: 800; fill: #ffffff; letter-spacing: -.015em; }
-    .accentplex { fill: #e5a00d; }
+    .grand { font-family: Bangers, "Arial Black", Impact, sans-serif; font-size: 44px; font-weight: 400; fill: #fffaf0; letter-spacing: .03em; paint-order: stroke; stroke: #16130f; stroke-width: 6px; stroke-linejoin: round; }
+    .accentplex { fill: #f2b630; }
     .tel { font-size: 12px; fill: #94a3b8; }
     .telt { font-size: 15px; font-weight: 700; fill: #f8fafc; }
     .pt { font-size: 9.5px; font-weight: 700; fill: #fff; }
@@ -38,12 +38,12 @@
 
   <!-- Le téléphone -->
   <g filter="url(#ombre)">
-    <rect x="70" y="140" width="192" height="330" rx="30" fill="#0b1222" stroke="#94a3b8" stroke-opacity=".45" stroke-width="2"/>
+    <rect x="70" y="140" width="192" height="330" rx="30" fill="#18242c" stroke="#94a3b8" stroke-opacity=".45" stroke-width="2"/>
   </g>
   <rect x="80" y="150" width="172" height="310" rx="22" fill="url(#ecran)"/>
-  <rect x="140" y="158" width="52" height="6" rx="3" fill="#1e293b"/>
+  <rect x="140" y="158" width="52" height="6" rx="3" fill="#22384a"/>
   <text x="96" y="194" class="tel">Ajouter un film</text>
-  <rect x="96" y="206" width="140" height="32" rx="8" fill="#1e293b"/>
+  <rect x="96" y="206" width="140" height="32" rx="8" fill="#22384a"/>
   <use href="#i-recherche" x="102" y="212" width="20" height="20"/>
   <text x="130" y="227" class="tel" style="fill:#e2e8f0">Sprite Fright</text>
   <rect x="96" y="252" width="66" height="96" rx="6" fill="url(#p4)"/>
@@ -73,11 +73,11 @@
 
   <!-- La télévision -->
   <g filter="url(#ombre)">
-    <rect x="742" y="140" width="420" height="282" rx="14" fill="#0b1222" stroke="#94a3b8" stroke-opacity=".45" stroke-width="2"/>
+    <rect x="742" y="140" width="420" height="282" rx="14" fill="#18242c" stroke="#94a3b8" stroke-opacity=".45" stroke-width="2"/>
   </g>
   <rect x="754" y="152" width="396" height="258" rx="6" fill="url(#ecran)"/>
-  <path d="M932,422 h40 l8,24 h-56z" fill="#1e293b"/>
-  <rect x="890" y="444" width="124" height="8" rx="4" fill="#1e293b"/>
+  <path d="M932,422 h40 l8,24 h-56z" fill="#22384a"/>
+  <rect x="890" y="444" width="124" height="8" rx="4" fill="#22384a"/>
 
   <tuile nom="plex" x="766" y="162" taille="24"/>
   <text x="798" y="179" class="ecrant">Ajoutés récemment</text>
@@ -96,7 +96,7 @@
     <rect x="1076" y="196" width="66" height="96" rx="5" fill="url(#p4)"/><use href="#deco" x="1076" y="196" width="66" height="96"/>
     <text x="1082" y="272" class="pt">Sprite</text><text x="1082" y="284" class="pt">Fright</text>
     <rect x="1080" y="200" width="44" height="14" rx="4" fill="#e5a00d"/>
-    <text x="1102" y="210.5" class="pt" text-anchor="middle" style="font-size:8px;fill:#0b1222">NOUVEAU</text>
+    <text x="1102" y="210.5" class="pt" text-anchor="middle" style="font-size:8px;fill:#18242c">NOUVEAU</text>
   </g>
   <g>
     <rect x="768" y="304" width="66" height="96" rx="5" fill="url(#p6)"/><use href="#deco" x="768" y="304" width="66" height="96"/>

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-label="Le parcours d'un film en sept étapes : Radarr trouve une release, la dépose, DebridStation l'envoie à AllDebrid, qui la télécharge, les liens sont publiés dans le flux RSS, Download Station les rapatrie, Radarr importe le film">
   <!--COMMUN-->
   <style>
-    .badge { font-size: 17px; font-weight: 800; fill: #0b1222; }
+    .badge { font-size: 17px; font-weight: 800; fill: #18242c; }
     .etape { font-size: 18px; font-weight: 800; fill: #f8fafc; }
     .l { font-size: 14px; fill: #a5b4c8; }
     .ml { font-family: Consolas, "Cascadia Mono", Menlo, monospace; font-size: 13.5px; fill: #7dd3fc; }
